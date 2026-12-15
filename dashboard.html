@@ -393,8 +393,22 @@
   document.getElementById('exportBtn').onclick = csv;
   document.getElementById('fnUrl').textContent = 'onbaseApi';
 
+  async function autoPull(){
+    try {
+      var last = Number(localStorage.getItem('ob_autopull') || 0);
+      if (Date.now() - last < 600000) return;
+      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotPull'})});
+      var d = await r.json();
+      if (d && d.connected) {
+        localStorage.setItem('ob_autopull', String(Date.now()));
+        if (d.imported) { toast('Pulled ' + d.imported + ' new contact' + (d.imported===1?'':'s') + ' from HubSpot'); load(); }
+      }
+    } catch(e) {}
+  }
+
   load();
   checkHubspot();
+  autoPull();
   setInterval(load, 30000);
 })();
 </script>
