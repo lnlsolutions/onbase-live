@@ -32,6 +32,7 @@
   .drawer button.nav{text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:12px;border-radius:12px;font-size:15px;font-weight:650;cursor:pointer}
   .drawer button.nav:hover{background:var(--panel-2);border-color:var(--line)}
   .drawer .close{margin-top:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-weight:700;cursor:pointer}
+  .who{padding:10px 12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-size:12.5px;color:var(--muted);margin-bottom:8px}
 
   h1{font-size:clamp(26px,6vw,36px);margin:26px 0 6px;letter-spacing:-.02em}
   .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
@@ -66,8 +67,8 @@
   .btn:disabled{opacity:.55;cursor:default}
   .tag{font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 
-  .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
   th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
   td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
   tr:last-child td{border-bottom:0}
@@ -83,13 +84,55 @@
   .pill.referral{background:rgba(255,122,47,.14);color:#FFA477}
   .hs{font-size:11px;color:var(--muted)}
   .hs.on{color:var(--lime)}
+
+  .conns{display:grid;gap:9px}
+  .conn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0E1311;border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+  .conn .t{font-weight:700;font-size:14px}
+  .conn .d{font-size:12px;color:var(--muted);margin-top:2px}
+  .conn .state{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .conn .state.on{background:rgba(200,255,61,.16);color:var(--lime)}
+  .conn .state.off{background:rgba(255,255,255,.06);color:var(--muted)}
+
   footer{padding:26px 0 44px;color:var(--muted);font-size:12px;text-align:center}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel-2);border:1px solid var(--line);color:var(--ink);padding:12px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:90;max-width:90vw;text-align:center}
   .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+
+  /* login */
+  .gate{position:fixed;inset:0;z-index:120;background:radial-gradient(120% 80% at 50% 0%,#16201A 0%,#0B0E0C 60%);display:grid;place-items:center;padding:22px}
+  .gate.hide{display:none}
+  .gate .box{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .gate .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:13px;margin-bottom:18px}
+  .gate h2{margin:0 0 6px;font-size:23px;letter-spacing:-.01em}
+  .gate p{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.45}
+  .gate label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+  .gate input{width:100%;background:#0E1311;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:14px;font-size:16px;outline:none}
+  .gate input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,255,61,.14)}
+  .gate .go{width:100%;margin-top:18px;background:var(--lime);color:#0B0E0C;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:900;cursor:pointer}
+  .gate .err{color:#FF8A7A;font-size:13px;margin-top:12px;display:none}
+  .gate .foot{margin-top:16px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+  #app.hide{display:none}
 </style>
 </head>
 <body>
 
+<div class="gate" id="gate">
+  <div class="box">
+    <div class="logo"><span class="dot"></span>ONBASE · ADMIN</div>
+    <h2>Sign in</h2>
+    <p>Live waitlist and campaign dashboard for ONBASE Athlete.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="text" autocomplete="username" inputmode="email" placeholder="you@onbaseathlete.com" />
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password" />
+      <button class="go" id="loginBtn" type="submit">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    <div class="foot">Steve and staff only. Credentials are checked on the server, never in the page.</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
 <header class="top">
   <div class="wrap bar">
     <div class="brand"><span class="dot"></span>ONBASE · LIVE</div>
@@ -101,26 +144,28 @@
 <div class="drawer" id="drawer">
   <div class="scrim" data-close></div>
   <nav class="panel">
+    <div class="who" id="whoBox">Signed in</div>
     <h4>Dashboard</h4>
     <button class="nav" data-go="top">Overview</button>
     <button class="nav" data-go="leads">All leads</button>
+    <button class="nav" data-go="sources">Connections</button>
     <button class="nav" data-go="hubspot">HubSpot</button>
     <h4 style="margin-top:16px">Actions</h4>
     <button class="nav" id="dRefresh">Refresh now</button>
     <button class="nav" id="dSync">Push new leads to HubSpot</button>
     <button class="nav" id="dPull">Pull contacts from HubSpot</button>
     <button class="nav" id="dExport">Export CSV</button>
-    <h4 style="margin-top:16px">Links</h4>
-    <button class="nav" id="dLanding">Waitlist page</button>
+    <button class="nav" id="dPassword">Change password</button>
+    <button class="nav" id="dLogout">Sign out</button>
     <button class="close" data-close>Close</button>
   </nav>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <h1>Waitlist dashboard</h1>
   <p class="sub">Every lead below is a real submission from the ONBASE waitlist page. Nothing on this screen is sample data.</p>
 
-  <div class="kpis" id="kpis">
+  <div class="kpis">
     <div class="kpi hi"><span>Total waitlist</span><b id="kTotal">–</b></div>
     <div class="kpi"><span>Today</span><b id="kToday">–</b></div>
     <div class="kpi"><span>Last 7 days</span><b id="k7">–</b></div>
@@ -132,14 +177,20 @@
     <div class="card">
       <h3>Where leads come from</h3>
       <p class="h">Attributed from the ad's UTM tags on the waitlist page.</p>
-      <div class="src" id="sources"><div class="meta">No leads yet.</div></div>
+      <div class="src" id="sourcesList"><div class="meta">No leads yet.</div></div>
     </div>
     <div class="card">
       <h3>Last 14 days</h3>
       <p class="h">New waitlist signups per day.</p>
       <div class="trend" id="trend"></div>
-      <div class="lbl"><span id="tStart">–</span><span id="tEnd">today</span></div>
+      <div class="lbl"><span id="tStart">–</span><span>today</span></div>
     </div>
+  </div>
+
+  <div class="card" id="sources" style="margin-bottom:16px">
+    <h3>Connected sources</h3>
+    <p class="h">Where the numbers come from. Each source runs on the account that owns the data.</p>
+    <div class="conns" id="conns"><div class="meta">Checking connections…</div></div>
   </div>
 
   <div class="card" id="hubspot" style="margin-bottom:16px">
@@ -172,23 +223,37 @@
     </table>
   </div>
 
-  <footer>ONBASE Athlete · live lead tracking · <span id="fnUrl">onbaseApi</span></footer>
+  <footer>ONBASE Athlete · live lead tracking</footer>
 </main>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
   var FN = 'https://superagent-c4c9cb88.base44.app/functions/onbaseApi';
-  var LANDING = 'https://lnlsolutions.github.io/onbase-live/';
+  var TOKEN_KEY = 'ob_token';
   var leads = [];
-  var lastStats = null;
+
+  function token(){ return localStorage.getItem(TOKEN_KEY) || ''; }
 
   function toast(msg){
     var t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('on');
     clearTimeout(window._tt); window._tt = setTimeout(function(){ t.classList.remove('on'); }, 2600);
   }
+
+  async function api(action, payload){
+    var res = await fetch(FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() },
+      body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+    });
+    var data = await res.json();
+    if (res.status === 401) { signOut(true); throw new Error('unauthorized'); }
+    return data;
+  }
+
   function fmtDate(iso){
     var d = new Date(iso);
     return d.toLocaleDateString(undefined,{month:'short',day:'numeric'}) + ' · ' +
@@ -205,19 +270,19 @@
   var COLORS = {meta:'#4C7DFF', tiktok:'#25E0D0', google:'#FFC53D', referral:'#FF7A2F', direct:'#B39CFF'};
 
   function paintStats(s){
-    var hc = document.getElementById('hsCount');
-    if (hc) hc.textContent = (s.synced || 0) + ' of ' + s.total + ' in HubSpot';
     document.getElementById('kTotal').textContent = s.total;
     document.getElementById('kToday').textContent = s.today;
     document.getElementById('k7').textContent = s.last7;
     document.getElementById('kContacted').textContent = s.contacted;
     document.getElementById('kJoined').textContent = s.joined;
+    document.getElementById('hsCount').textContent = (s.synced||0) + ' of ' + s.total + ' in HubSpot';
 
-    var box = document.getElementById('sources');
+    var box = document.getElementById('sourcesList');
     var entries = Object.keys(s.bySource).map(function(k){ return [k, s.bySource[k]]; })
       .sort(function(a,b){ return b[1]-a[1]; });
-    if (!entries.length) { box.innerHTML = '<div class="meta">No leads yet. Share the waitlist link with the ads to start the flow.</div>'; }
-    else {
+    if (!entries.length) {
+      box.innerHTML = '<div class="meta">No leads yet. Share the waitlist link with the ads to start the flow.</div>';
+    } else {
       var max = entries[0][1];
       box.innerHTML = entries.map(function(e){
         var cls = srcClass(e[0]);
@@ -231,8 +296,7 @@
     var days = [];
     for (var i = 13; i >= 0; i--) {
       var d = new Date(); d.setDate(d.getDate() - i);
-      var key = d.toISOString().slice(0,10);
-      days.push([key, (s.byDay && s.byDay[key]) || 0]);
+      days.push([d.toISOString().slice(0,10), (s.byDay && s.byDay[d.toISOString().slice(0,10)]) || 0]);
     }
     var maxDay = Math.max.apply(null, days.map(function(d){ return d[1]; }).concat([1]));
     document.getElementById('trend').innerHTML = days.map(function(d){
@@ -241,6 +305,9 @@
     }).join('');
     document.getElementById('tStart').textContent = days[0][0].slice(5);
   }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
   function paintRows(){
     var tb = document.getElementById('rows');
@@ -270,27 +337,21 @@
         var id = sel.closest('tr').dataset.id;
         sel.disabled = true;
         try {
-          var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},
-            body: JSON.stringify({action:'update', id:id, status: sel.value})});
-          var d = await r.json();
+          var d = await api('update', { id: id, status: sel.value });
           if (!d.ok) throw new Error(d.error||'failed');
           var rec = leads.find(function(x){ return x.id===id; });
           if (rec) rec.status = sel.value;
           toast('Status set to ' + sel.value);
           load();
-        } catch(e) {
-          toast('Could not update that lead');
-        } finally { sel.disabled = false; }
+        } catch(e) { toast('Could not update that lead'); }
+        finally { sel.disabled = false; }
       });
     });
   }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
-    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
   async function load(){
     try {
-      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list'})});
-      var d = await r.json();
+      var d = await api('list');
       if (!d.ok) throw new Error(d.error||'bad response');
       leads = (d.leads||[]).map(function(l){
         l._src = l.source || 'Direct';
@@ -302,7 +363,6 @@
         else if (!hay.trim()) l._src='Direct';
         return l;
       });
-      lastStats = d.stats;
       paintStats(d.stats);
       paintRows();
       document.getElementById('stamp').textContent = 'live · ' + new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'});
@@ -311,16 +371,27 @@
     }
   }
 
+  async function loadConnections(){
+    try {
+      var d = await api('connections');
+      var box = document.getElementById('conns');
+      if (!d.ok) throw new Error(d.error||'failed');
+      box.innerHTML = (d.connections||[]).map(function(c){
+        return '<div class="conn"><div><div class="t">'+esc(c.label)+'</div><div class="d">'+esc(c.what)+'</div></div>' +
+          '<span class="state '+(c.connected?'on':'off')+'">'+(c.connected?'Connected':'Not connected')+'</span></div>';
+      }).join('');
+    } catch(e) {
+      document.getElementById('conns').innerHTML = '<div class="meta">Could not load connections.</div>';
+    }
+  }
+
   async function checkHubspot(){
     try {
-      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotStatus'})});
-      var d = await r.json();
-      var line = document.getElementById('hsLine');
-      var tag = document.getElementById('hsTag');
+      var d = await api('hubspotStatus');
+      var line = document.getElementById('hsLine'), tag = document.getElementById('hsTag');
       if (d.connected) {
-        var missing = (d.custom_props || []).length;
         line.textContent = 'Connected to the ONBASE portal. Every waitlist submit lands in HubSpot as a contact with its ad source, campaign and role, and contacts added by hand in HubSpot pull back onto this dashboard.';
-        tag.textContent = missing ? 'Connected · ' + missing + ' custom fields on' : 'Connected';
+        tag.textContent = 'Connected';
         document.getElementById('syncBtn').disabled = false;
         document.getElementById('pullBtn').disabled = false;
       } else {
@@ -337,20 +408,18 @@
   document.getElementById('syncBtn').addEventListener('click', async function(){
     var b = this; b.disabled = true; b.textContent = 'Syncing…';
     try {
-      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotSync'})});
-      var d = await r.json();
+      var d = await api('hubspotSync');
       if (d.connected === false) toast('HubSpot is not connected yet');
       else toast('Synced ' + d.synced + ' lead' + (d.synced===1?'':'s') + (d.failed?', '+d.failed+' failed':''));
       load();
     } catch(e) { toast('Sync failed'); }
-    b.disabled = false; b.textContent = 'Sync new leads to HubSpot';
+    b.disabled = false; b.textContent = 'Push new leads to HubSpot';
   });
 
   document.getElementById('pullBtn').addEventListener('click', async function(){
     var b = this; b.disabled = true; b.textContent = 'Pulling…';
     try {
-      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotPull'})});
-      var d = await r.json();
+      var d = await api('hubspotPull');
       if (d.connected === false) toast('HubSpot is not connected yet');
       else if (!d.ok) toast('Pull failed: ' + (d.error || 'unknown'));
       else toast('Pulled ' + d.seen + ' contacts · ' + d.imported + ' new, ' + d.updated + ' updated');
@@ -388,28 +457,74 @@
   document.getElementById('dSync').onclick = function(){ drawer.classList.remove('open'); document.getElementById('syncBtn').click(); };
   document.getElementById('dPull').onclick = function(){ drawer.classList.remove('open'); document.getElementById('pullBtn').click(); };
   document.getElementById('dExport').onclick = function(){ drawer.classList.remove('open'); csv(); };
-  document.getElementById('dLanding').onclick = function(){ window.open(LANDING,'_blank'); };
   document.getElementById('refreshBtn').onclick = function(){ load(); toast('Refreshed'); };
   document.getElementById('exportBtn').onclick = csv;
-  document.getElementById('fnUrl').textContent = 'onbaseApi';
-
-  async function autoPull(){
+  document.getElementById('dLogout').onclick = function(){ drawer.classList.remove('open'); signOut(); };
+  document.getElementById('dPassword').onclick = async function(){
+    drawer.classList.remove('open');
+    var next = prompt('New password (at least 8 characters):');
+    if (!next) return;
     try {
-      var last = Number(localStorage.getItem('ob_autopull') || 0);
-      if (Date.now() - last < 600000) return;
-      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotPull'})});
-      var d = await r.json();
-      if (d && d.connected) {
-        localStorage.setItem('ob_autopull', String(Date.now()));
-        if (d.imported) { toast('Pulled ' + d.imported + ' new contact' + (d.imported===1?'':'s') + ' from HubSpot'); load(); }
-      }
-    } catch(e) {}
+      var d = await api('setPassword', { password: next });
+      toast(d.ok ? 'Password updated' : (d.error || 'Could not update'));
+    } catch(e) { toast('Could not update'); }
+  };
+
+  function showApp(){
+    document.getElementById('gate').classList.add('hide');
+    document.getElementById('app').classList.remove('hide');
+  }
+  function signOut(silent){
+    localStorage.removeItem(TOKEN_KEY);
+    document.getElementById('app').classList.add('hide');
+    document.getElementById('gate').classList.remove('hide');
+    if (!silent) toast('Signed out');
   }
 
-  load();
-  checkHubspot();
-  autoPull();
-  setInterval(load, 30000);
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var err = document.getElementById('loginErr');
+    var btn = document.getElementById('loginBtn');
+    err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Signing in…';
+    try {
+      var res = await fetch(FN, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ action:'login',
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value })
+      });
+      var d = await res.json();
+      if (!d.ok) throw new Error(d.error || 'Sign in failed');
+      localStorage.setItem(TOKEN_KEY, d.token);
+      document.getElementById('whoBox').textContent = (d.user.name || d.user.email) + ' · ' + (d.user.role || 'staff');
+      showApp();
+      boot();
+    } catch(ex) {
+      err.textContent = ex.message;
+      err.style.display = 'block';
+    }
+    btn.disabled = false; btn.textContent = 'Sign in';
+  });
+
+  async function boot(){
+    await load();
+    await loadConnections();
+    await checkHubspot();
+    setInterval(load, 30000);
+  }
+
+  (async function start(){
+    if (!token()) return;
+    try {
+      var d = await api('me');
+      if (d.ok) {
+        document.getElementById('whoBox').textContent = (d.user.name || d.user.email) + ' · ' + (d.user.role || 'staff');
+        showApp();
+        boot();
+      }
+    } catch(e) { /* gate stays */ }
+  })();
 })();
 </script>
 </body>
