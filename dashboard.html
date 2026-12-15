@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+<title>ONBASE | Live Lead Dashboard</title>
+<style>
+  :root{
+    --bg:#0B0E0C; --panel:#121714; --panel-2:#171D19; --line:rgba(255,255,255,.10);
+    --ink:#F4F7F2; --muted:#A8B3A9; --lime:#C8FF3D; --lime-2:#9BE018;
+    --meta:#4C7DFF; --tiktok:#25E0D0; --google:#FFC53D; --direct:#B39CFF; --orange:#FF7A2F;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  header.top{position:sticky;top:0;z-index:40;background:rgba(11,14,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:3px;background:var(--lime);box-shadow:0 0 14px rgba(200,255,61,.6)}
+  .live{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  .live b{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:p 1.8s infinite}
+  @keyframes p{0%,100%{opacity:1}50%{opacity:.25}}
+  .menu-btn{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer}
+
+  .drawer{position:fixed;inset:0;z-index:70;display:none}
+  .drawer.open{display:block}
+  .drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+  .drawer .panel{position:absolute;top:0;right:0;height:100%;width:84%;max-width:340px;background:var(--panel);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+  .drawer h4{margin:0 0 10px;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .drawer button.nav{text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:12px;border-radius:12px;font-size:15px;font-weight:650;cursor:pointer}
+  .drawer button.nav:hover{background:var(--panel-2);border-color:var(--line)}
+  .drawer .close{margin-top:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-weight:700;cursor:pointer}
+
+  h1{font-size:clamp(26px,6vw,36px);margin:26px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  @media(min-width:760px){.kpis{grid-template-columns:repeat(5,1fr)}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+  .kpi span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .kpi b{font-size:27px;letter-spacing:-.03em}
+  .kpi.hi{border-color:rgba(200,255,61,.4);background:linear-gradient(160deg,rgba(200,255,61,.12),rgba(200,255,61,.03))}
+  .kpi.hi b{color:var(--lime)}
+
+  .grid{display:grid;gap:14px;margin-bottom:16px}
+  @media(min-width:860px){.grid{grid-template-columns:1.15fr .85fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}
+  .card h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+  .card p.h{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+
+  .src{display:flex;flex-direction:column;gap:11px}
+  .src .row{display:grid;grid-template-columns:76px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+  .src .track{height:9px;border-radius:99px;background:#0E1311;overflow:hidden}
+  .src .fill{height:100%;border-radius:99px}
+  .src .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+  .trend{display:flex;align-items:flex-end;gap:5px;height:96px;margin-top:6px}
+  .trend .col{flex:1;background:linear-gradient(180deg,var(--lime),rgba(200,255,61,.22));border-radius:5px 5px 2px 2px;min-height:3px}
+  .trend .lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:7px}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+  .btn{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--lime);color:#0B0E0C;border-color:var(--lime)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .tag{font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+  .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .nm{font-weight:700}
+  .meta{color:var(--muted);font-size:12px}
+  select.st{background:#0E1311;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 8px;font-size:12.5px;font-weight:650}
+  .empty{padding:38px 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:750;padding:5px 9px;border-radius:999px}
+  .pill.meta{background:rgba(76,125,255,.16);color:#8FB0FF}
+  .pill.tiktok{background:rgba(37,224,208,.14);color:#6FF3E6}
+  .pill.google{background:rgba(255,197,61,.14);color:#FFD377}
+  .pill.direct{background:rgba(179,156,255,.14);color:#C9B8FF}
+  .pill.referral{background:rgba(255,122,47,.14);color:#FFA477}
+  .hs{font-size:11px;color:var(--muted)}
+  .hs.on{color:var(--lime)}
+  footer{padding:26px 0 44px;color:var(--muted);font-size:12px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel-2);border:1px solid var(--line);color:var(--ink);padding:12px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+  .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="dot"></span>ONBASE · LIVE</div>
+    <div class="live"><b></b><span id="stamp">connecting</span></div>
+    <button class="menu-btn" id="menuBtn">Menu ▾</button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="scrim" data-close></div>
+  <nav class="panel">
+    <h4>Dashboard</h4>
+    <button class="nav" data-go="top">Overview</button>
+    <button class="nav" data-go="leads">All leads</button>
+    <button class="nav" data-go="hubspot">HubSpot</button>
+    <h4 style="margin-top:16px">Actions</h4>
+    <button class="nav" id="dRefresh">Refresh now</button>
+    <button class="nav" id="dSync">Sync to HubSpot</button>
+    <button class="nav" id="dExport">Export CSV</button>
+    <h4 style="margin-top:16px">Links</h4>
+    <button class="nav" id="dLanding">Waitlist page</button>
+    <button class="close" data-close>Close</button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <h1>Waitlist dashboard</h1>
+  <p class="sub">Every lead below is a real submission from the ONBASE waitlist page. Nothing on this screen is sample data.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi hi"><span>Total waitlist</span><b id="kTotal">–</b></div>
+    <div class="kpi"><span>Today</span><b id="kToday">–</b></div>
+    <div class="kpi"><span>Last 7 days</span><b id="k7">–</b></div>
+    <div class="kpi"><span>Contacted</span><b id="kContacted">–</b></div>
+    <div class="kpi"><span>Joined</span><b id="kJoined">–</b></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Where leads come from</h3>
+      <p class="h">Attributed from the ad's UTM tags on the waitlist page.</p>
+      <div class="src" id="sources"><div class="meta">No leads yet.</div></div>
+    </div>
+    <div class="card">
+      <h3>Last 14 days</h3>
+      <p class="h">New waitlist signups per day.</p>
+      <div class="trend" id="trend"></div>
+      <div class="lbl"><span id="tStart">–</span><span id="tEnd">today</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="hubspot" style="margin-bottom:16px">
+    <h3>HubSpot</h3>
+    <p class="h" id="hsLine">Checking connection…</p>
+    <div class="toolbar">
+      <button class="btn primary" id="syncBtn">Sync new leads to HubSpot</button>
+      <span class="tag" id="hsTag">–</span>
+    </div>
+  </div>
+
+  <div class="toolbar" id="leads">
+    <button class="btn" id="refreshBtn">Refresh</button>
+    <button class="btn" id="exportBtn">Export CSV</button>
+    <span class="tag" id="countTag">–</span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Contact</th><th>Role</th><th>Source</th><th>Campaign</th><th>Status</th><th>In HubSpot</th><th>Added</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="8" class="empty">Loading live leads…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>ONBASE Athlete · live lead tracking · <span id="fnUrl">onbaseApi</span></footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var FN = 'https://superagent-c4c9cb88.base44.app/functions/onbaseApi';
+  var LANDING = 'https://lnlsolutions.github.io/onbase-live/';
+  var leads = [];
+  var lastStats = null;
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(window._tt); window._tt = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  function fmtDate(iso){
+    var d = new Date(iso);
+    return d.toLocaleDateString(undefined,{month:'short',day:'numeric'}) + ' · ' +
+           d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  }
+  function srcClass(s){
+    s = (s||'').toLowerCase();
+    if (s.indexOf('meta')===0) return 'meta';
+    if (s.indexOf('tiktok')===0) return 'tiktok';
+    if (s.indexOf('google')===0) return 'google';
+    if (s.indexOf('referral')===0) return 'referral';
+    return 'direct';
+  }
+  var COLORS = {meta:'#4C7DFF', tiktok:'#25E0D0', google:'#FFC53D', referral:'#FF7A2F', direct:'#B39CFF'};
+
+  function paintStats(s){
+    document.getElementById('kTotal').textContent = s.total;
+    document.getElementById('kToday').textContent = s.today;
+    document.getElementById('k7').textContent = s.last7;
+    document.getElementById('kContacted').textContent = s.contacted;
+    document.getElementById('kJoined').textContent = s.joined;
+
+    var box = document.getElementById('sources');
+    var entries = Object.keys(s.bySource).map(function(k){ return [k, s.bySource[k]]; })
+      .sort(function(a,b){ return b[1]-a[1]; });
+    if (!entries.length) { box.innerHTML = '<div class="meta">No leads yet. Share the waitlist link with the ads to start the flow.</div>'; }
+    else {
+      var max = entries[0][1];
+      box.innerHTML = entries.map(function(e){
+        var cls = srcClass(e[0]);
+        var pct = Math.max(4, Math.round(e[1]/max*100));
+        return '<div class="row"><div>'+e[0]+'</div>' +
+          '<div class="track"><div class="fill" style="width:'+pct+'%;background:'+COLORS[cls]+'"></div></div>' +
+          '<div class="n">'+e[1]+'</div></div>';
+      }).join('');
+    }
+
+    var days = [];
+    for (var i = 13; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var key = d.toISOString().slice(0,10);
+      days.push([key, (s.byDay && s.byDay[key]) || 0]);
+    }
+    var maxDay = Math.max.apply(null, days.map(function(d){ return d[1]; }).concat([1]));
+    document.getElementById('trend').innerHTML = days.map(function(d){
+      var h = Math.max(3, Math.round(d[1]/maxDay*96));
+      return '<div class="col" style="height:'+h+'px" title="'+d[0]+': '+d[1]+'"></div>';
+    }).join('');
+    document.getElementById('tStart').textContent = days[0][0].slice(5);
+  }
+
+  function paintRows(){
+    var tb = document.getElementById('rows');
+    document.getElementById('countTag').textContent = leads.length + ' lead' + (leads.length===1?'':'s');
+    if (!leads.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="empty">No leads yet. Once the ads run, every signup appears here within seconds.</td></tr>';
+      return;
+    }
+    tb.innerHTML = leads.map(function(l){
+      var cls = srcClass(l._src);
+      return '<tr data-id="'+l.id+'">' +
+        '<td><div class="nm">'+esc(l.name)+'</div><div class="meta">'+esc(l.zip||'')+(l.goal?' · '+esc(l.goal):'')+'</div></td>' +
+        '<td><div>'+esc(l.phone||'')+'</div><div class="meta">'+esc(l.email||'')+'</div></td>' +
+        '<td class="meta">'+esc(l.role||'')+'</td>' +
+        '<td><span class="pill '+cls+'">'+esc(l._src||'Direct')+'</span></td>' +
+        '<td class="meta">'+esc(l.campaign||'—')+'</td>' +
+        '<td><select class="st">' + ['New','Contacted','Toured','Joined','Lost'].map(function(s){
+          return '<option'+(s===(l.status||'New')?' selected':'')+'>'+s+'</option>';
+        }).join('') + '</select></td>' +
+        '<td class="hs '+(l.hubspot_synced?'on':'')+'">'+(l.hubspot_synced?'Synced':'Not yet')+'</td>' +
+        '<td class="meta">'+fmtDate(l.created_date)+'</td>' +
+      '</tr>';
+    }).join('');
+
+    tb.querySelectorAll('select.st').forEach(function(sel){
+      sel.addEventListener('change', async function(){
+        var id = sel.closest('tr').dataset.id;
+        sel.disabled = true;
+        try {
+          var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({action:'update', id:id, status: sel.value})});
+          var d = await r.json();
+          if (!d.ok) throw new Error(d.error||'failed');
+          var rec = leads.find(function(x){ return x.id===id; });
+          if (rec) rec.status = sel.value;
+          toast('Status set to ' + sel.value);
+          load();
+        } catch(e) {
+          toast('Could not update that lead');
+        } finally { sel.disabled = false; }
+      });
+    });
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+  async function load(){
+    try {
+      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list'})});
+      var d = await r.json();
+      if (!d.ok) throw new Error(d.error||'bad response');
+      leads = (d.leads||[]).map(function(l){
+        l._src = l.source || 'Direct';
+        var hay = ((l.source||'')+' '+(l.medium||'')+' '+(l.campaign||'')).toLowerCase();
+        if (hay.indexOf('tiktok')>=0) l._src='TikTok';
+        else if (hay.indexOf('meta')>=0||hay.indexOf('facebook')>=0||hay.indexOf('instagram')>=0||hay.indexOf('fb')>=0) l._src='Meta';
+        else if (hay.indexOf('google')>=0||hay.indexOf('gads')>=0) l._src='Google';
+        else if (hay.indexOf('referral')>=0) l._src='Referral';
+        else if (!hay.trim()) l._src='Direct';
+        return l;
+      });
+      lastStats = d.stats;
+      paintStats(d.stats);
+      paintRows();
+      document.getElementById('stamp').textContent = 'live · ' + new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'});
+    } catch(e) {
+      document.getElementById('stamp').textContent = 'offline';
+    }
+  }
+
+  async function checkHubspot(){
+    try {
+      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotStatus'})});
+      var d = await r.json();
+      var line = document.getElementById('hsLine');
+      var tag = document.getElementById('hsTag');
+      if (d.connected) {
+        line.textContent = 'Connected. New waitlist leads push into HubSpot as contacts with their ad source, campaign and role.';
+        tag.textContent = 'Connected';
+        document.getElementById('syncBtn').disabled = false;
+      } else {
+        line.textContent = 'Not connected yet. Authorize HubSpot once and the sync button starts pushing contacts.';
+        tag.textContent = 'Not connected';
+        document.getElementById('syncBtn').disabled = true;
+      }
+    } catch(e) {
+      document.getElementById('hsLine').textContent = 'Could not reach the API.';
+    }
+  }
+
+  document.getElementById('syncBtn').addEventListener('click', async function(){
+    var b = this; b.disabled = true; b.textContent = 'Syncing…';
+    try {
+      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotSync'})});
+      var d = await r.json();
+      if (d.connected === false) toast('HubSpot is not connected yet');
+      else toast('Synced ' + d.synced + ' lead' + (d.synced===1?'':'s') + (d.failed?', '+d.failed+' failed':''));
+      load();
+    } catch(e) { toast('Sync failed'); }
+    b.disabled = false; b.textContent = 'Sync new leads to HubSpot';
+  });
+
+  function csv(){
+    var head = ['name','phone','email','zip','role','goal','source','campaign','status','hubspot_synced','created_date'];
+    var out = [head.join(',')].concat(leads.map(function(l){
+      return head.map(function(k){
+        var v = l[k] == null ? '' : String(l[k]);
+        return '"' + v.replace(/"/g,'""') + '"';
+      }).join(',');
+    })).join('\n');
+    var blob = new Blob([out], {type:'text/csv'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'onbase-waitlist-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+  }
+
+  var drawer = document.getElementById('drawer');
+  document.getElementById('menuBtn').onclick = function(){ drawer.classList.add('open'); };
+  drawer.querySelectorAll('[data-close]').forEach(function(el){ el.onclick = function(){ drawer.classList.remove('open'); }; });
+  drawer.querySelectorAll('[data-go]').forEach(function(b){
+    b.onclick = function(){
+      drawer.classList.remove('open');
+      var t = document.getElementById(b.dataset.go);
+      if (t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  });
+  document.getElementById('dRefresh').onclick = function(){ drawer.classList.remove('open'); load(); toast('Refreshed'); };
+  document.getElementById('dSync').onclick = function(){ drawer.classList.remove('open'); document.getElementById('syncBtn').click(); };
+  document.getElementById('dExport').onclick = function(){ drawer.classList.remove('open'); csv(); };
+  document.getElementById('dLanding').onclick = function(){ window.open(LANDING,'_blank'); };
+  document.getElementById('refreshBtn').onclick = function(){ load(); toast('Refreshed'); };
+  document.getElementById('exportBtn').onclick = csv;
+  document.getElementById('fnUrl').textContent = 'onbaseApi';
+
+  load();
+  checkHubspot();
+  setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>
