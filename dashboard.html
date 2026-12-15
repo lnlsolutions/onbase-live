@@ -107,7 +107,8 @@
     <button class="nav" data-go="hubspot">HubSpot</button>
     <h4 style="margin-top:16px">Actions</h4>
     <button class="nav" id="dRefresh">Refresh now</button>
-    <button class="nav" id="dSync">Sync to HubSpot</button>
+    <button class="nav" id="dSync">Push new leads to HubSpot</button>
+    <button class="nav" id="dPull">Pull contacts from HubSpot</button>
     <button class="nav" id="dExport">Export CSV</button>
     <h4 style="margin-top:16px">Links</h4>
     <button class="nav" id="dLanding">Waitlist page</button>
@@ -145,8 +146,10 @@
     <h3>HubSpot</h3>
     <p class="h" id="hsLine">Checking connection…</p>
     <div class="toolbar">
-      <button class="btn primary" id="syncBtn">Sync new leads to HubSpot</button>
+      <button class="btn primary" id="syncBtn">Push new leads to HubSpot</button>
+      <button class="btn" id="pullBtn">Pull contacts from HubSpot</button>
       <span class="tag" id="hsTag">–</span>
+      <span class="tag" id="hsCount">–</span>
     </div>
   </div>
 
@@ -202,6 +205,8 @@
   var COLORS = {meta:'#4C7DFF', tiktok:'#25E0D0', google:'#FFC53D', referral:'#FF7A2F', direct:'#B39CFF'};
 
   function paintStats(s){
+    var hc = document.getElementById('hsCount');
+    if (hc) hc.textContent = (s.synced || 0) + ' of ' + s.total + ' in HubSpot';
     document.getElementById('kTotal').textContent = s.total;
     document.getElementById('kToday').textContent = s.today;
     document.getElementById('k7').textContent = s.last7;
@@ -313,13 +318,16 @@
       var line = document.getElementById('hsLine');
       var tag = document.getElementById('hsTag');
       if (d.connected) {
-        line.textContent = 'Connected. New waitlist leads push into HubSpot as contacts with their ad source, campaign and role.';
-        tag.textContent = 'Connected';
+        var missing = (d.custom_props || []).length;
+        line.textContent = 'Connected to the ONBASE portal. Every waitlist submit lands in HubSpot as a contact with its ad source, campaign and role, and contacts added by hand in HubSpot pull back onto this dashboard.';
+        tag.textContent = missing ? 'Connected · ' + missing + ' custom fields on' : 'Connected';
         document.getElementById('syncBtn').disabled = false;
+        document.getElementById('pullBtn').disabled = false;
       } else {
-        line.textContent = 'Not connected yet. Authorize HubSpot once and the sync button starts pushing contacts.';
+        line.textContent = 'Not connected yet. Once the ONBASE portal is authorized, every new waitlist lead pushes to HubSpot automatically and this panel goes live.';
         tag.textContent = 'Not connected';
         document.getElementById('syncBtn').disabled = true;
+        document.getElementById('pullBtn').disabled = true;
       }
     } catch(e) {
       document.getElementById('hsLine').textContent = 'Could not reach the API.';
@@ -336,6 +344,19 @@
       load();
     } catch(e) { toast('Sync failed'); }
     b.disabled = false; b.textContent = 'Sync new leads to HubSpot';
+  });
+
+  document.getElementById('pullBtn').addEventListener('click', async function(){
+    var b = this; b.disabled = true; b.textContent = 'Pulling…';
+    try {
+      var r = await fetch(FN, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hubspotPull'})});
+      var d = await r.json();
+      if (d.connected === false) toast('HubSpot is not connected yet');
+      else if (!d.ok) toast('Pull failed: ' + (d.error || 'unknown'));
+      else toast('Pulled ' + d.seen + ' contacts · ' + d.imported + ' new, ' + d.updated + ' updated');
+      load();
+    } catch(e) { toast('Pull failed'); }
+    b.disabled = false; b.textContent = 'Pull contacts from HubSpot';
   });
 
   function csv(){
@@ -365,6 +386,7 @@
   });
   document.getElementById('dRefresh').onclick = function(){ drawer.classList.remove('open'); load(); toast('Refreshed'); };
   document.getElementById('dSync').onclick = function(){ drawer.classList.remove('open'); document.getElementById('syncBtn').click(); };
+  document.getElementById('dPull').onclick = function(){ drawer.classList.remove('open'); document.getElementById('pullBtn').click(); };
   document.getElementById('dExport').onclick = function(){ drawer.classList.remove('open'); csv(); };
   document.getElementById('dLanding').onclick = function(){ window.open(LANDING,'_blank'); };
   document.getElementById('refreshBtn').onclick = function(){ load(); toast('Refreshed'); };
