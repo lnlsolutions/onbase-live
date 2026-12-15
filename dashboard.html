@@ -247,7 +247,7 @@
     var res = await fetch(FN, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() },
-      body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+      body: JSON.stringify(Object.assign({ action: action, token: token() }, payload || {}))
     });
     var data = await res.json();
     if (res.status === 401) { signOut(true); throw new Error('unauthorized'); }
