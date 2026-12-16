@@ -281,6 +281,7 @@
       form.style.display = 'none';
       document.getElementById('ok').style.display = 'block';
       document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.OBtrack('waitlist_submit', { source: a.source, campaign: a.campaign, zip: payload.lead.zip });
     } catch (ex) {
       err.textContent = 'Something went wrong. Try again in a second.';
       err.style.display = 'block';
@@ -288,6 +289,26 @@
       go.textContent = 'Reserve my spot';
     }
   });
+})();
+</script>
+
+<script>
+/* ONBASE tracking: GTM container comes from the dashboard so tags launch without a code change. */
+window.dataLayer = window.dataLayer || [];
+window.OBtrack = function(ev, data){ try{ window.dataLayer.push(Object.assign({ event: ev }, data || {})) }catch(e){} };
+(function(){
+  fetch('https://superagent-c4c9cb88.base44.app/functions/onbaseGeo', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'get' })
+  }).then(function(r){ return r.json() }).then(function(d){
+    var id = d && d.tracking && d.tracking.gtm_id;
+    if (!id || !/^GTM-[A-Z0-9]+$/i.test(id)) return;
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s1 = document.createElement('script');
+    s1.async = true;
+    s1.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s1);
+  }).catch(function(){});
 })();
 </script>
 </body>

@@ -110,6 +110,25 @@
   .gate .go{width:100%;margin-top:16px;padding:13px;border-radius:11px;border:0;background:var(--orange);color:#0A0A0B;font-weight:800;font-size:15px;cursor:pointer}
   .gate .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:16px}
   .gate .foot{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+
+  /* ---------- iOS and small-screen polish ---------- */
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px !important}
+  button,.drawer button.nav{min-height:44px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip2{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:650;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+  .chip2.on{background:var(--orange);border-color:var(--orange);color:#120800}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .brief{white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.55;color:var(--ink)}
+  @supports (-webkit-touch-callout:none){
+    .drawer .panel{padding-bottom:calc(20px + env(safe-area-inset-bottom));height:100dvh;max-height:100dvh}
+    header.top{padding-top:env(safe-area-inset-top)}
+    .wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -148,6 +167,8 @@
     <button class="nav" data-go="ads">Ads</button>
     <button class="nav" data-go="leads">Leads</button>
     <button class="nav" data-go="connections">Connections</button>
+    <button class="nav" data-go="geo">ZIP and geo</button>
+    <button class="nav" data-go="tracking">Tracking</button>
     <h4>Actions</h4>
     <button class="nav" id="dRefresh">Refresh now</button>
     <button class="nav" id="dSync">Push new leads to HubSpot</button>
@@ -294,6 +315,81 @@
 
     </div>
   </section>
+  <section id="v-geo" class="hide">
+    <h1>ZIP and geo</h1>
+    <p class="sub">Where the ads are allowed to run, and what each ZIP sends back.</p>
+
+    <div class="card">
+      <h3>Geo fence</h3>
+      <p class="h">The area your ads may reach. Save it once and it drives the targeting brief below.</p>
+      <label for="geoCenter">Center of the fence</label>
+      <input id="geoCenter" placeholder="ONBASE, Mesa AZ" />
+      <label>Radius</label>
+      <div class="chips" id="geoRadius"></div>
+      <label for="geoZips">ZIP codes</label>
+      <textarea id="geoZips" rows="3" placeholder="85234, 85201, 85212"></textarea>
+      <button class="btn primary" id="geoFenceSave" type="button">Save fence</button>
+      <p class="h" id="geoFenceState">Not saved yet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Leads by ZIP</h3>
+      <p class="h">Every waitlist lead counted by ZIP. Spend is the fence total, since Meta and TikTok do not report spend per ZIP.</p>
+      <div class="chips" id="geoRange"></div>
+      <div id="geoZipTbl"></div>
+    </div>
+
+    <div class="card">
+      <h3>Campaigns and spend</h3>
+      <p class="h">Live spend and cost per waitlist by campaign, from Meta and TikTok once they are connected.</p>
+      <div id="geoCampTbl"></div>
+    </div>
+
+    <div class="card">
+      <h3>Targeting brief</h3>
+      <p class="h">Paste this into Meta or TikTok when you build the ad set.</p>
+      <div class="brief" id="geoBrief">Save a fence to build the brief.</div>
+      <button class="btn" id="geoCopy" type="button">Copy brief</button>
+    </div>
+  </section>
+
+  <section id="v-tracking" class="hide">
+    <h1>Tracking</h1>
+    <p class="sub">One place for Google Tag Manager and GA4, so tags are ready to launch and every lead is attributed.</p>
+
+    <div class="card">
+      <h3>Tag Manager</h3>
+      <p class="h">Paste the container and measurement IDs. They are stored on the server and the waitlist page loads them on its next visit.</p>
+      <label for="gtmId">GTM container ID</label>
+      <input id="gtmId" placeholder="GTM-XXXXXXX" />
+      <label for="ga4Id">GA4 measurement ID</label>
+      <input id="ga4Id" placeholder="G-XXXXXXXXXX" />
+      <button class="btn primary" id="trackSave" type="button">Save tracking</button>
+      <p class="h" id="trackState">Nothing saved yet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Events already firing</h3>
+      <p class="h">The pages push these to the data layer, so GTM can catch them the moment the container is live.</p>
+      <table class="tbl">
+        <tr><th>Event</th><th>When it fires</th></tr>
+        <tr><td><b>waitlist_submit</b></td><td>A waitlist form is completed, with source, campaign and ZIP.</td></tr>
+        <tr><td><b>lead_status</b></td><td>Steve changes a lead's status in the dashboard.</td></tr>
+        <tr><td><b>connection_test</b></td><td>A source passes its test in Connections.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Launch checklist</h3>
+      <p class="h">Three steps and tracking is live.</p>
+      <table class="tbl">
+        <tr><td><b>1</b></td><td>Create the container in tagmanager.google.com, then paste the ID above.</td></tr>
+        <tr><td><b>2</b></td><td>Add tags for the events listed here, plus the Meta and TikTok pixels.</td></tr>
+        <tr><td><b>3</b></td><td>Publish the container, then open the waitlist and submit a test lead.</td></tr>
+      </table>
+    </div>
+  </section>
+
 
 </main>
 </div>
@@ -328,7 +424,7 @@
   function showApp(){ $('#gate').classList.add('hide'); $('#app').classList.remove('hide') }
 
   /* ---------- view switching ---------- */
-  var VIEWS = ['overview','ads','leads','connections'];
+  var VIEWS = ['overview','ads','leads','connections','geo','tracking'];
   function go(v){
     if (VIEWS.indexOf(v) < 0) return;
     VIEWS.forEach(function(k){ $('#v-' + k).classList.toggle('hide', k !== v) });
@@ -338,6 +434,90 @@
     if (v === 'ads') loadAds();
     if (v === 'connections') loadConns();
     if (v === 'leads') renderLeads();
+    if (v === 'geo') loadGeo();
+    if (v === 'tracking') loadTracking();
+  }
+
+  /* ---------- ZIP and geo, tracking ---------- */
+  var GEO_DAYS = 30, GEO_RADIUS = 25;
+  function geoApi(action, payload){
+    return fetch(GEO_FN, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({ action: action, token: token() }, payload || {})) })
+      .then(function(r){ return r.json() });
+  }
+  function money2(n){ return '$' + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 }) }
+
+  function paintRadius(){
+    var box = $('#geoRadius'); if (!box) return;
+    box.innerHTML = [10,15,25,50].map(function(m){
+      return '<button type="button" class="chip2' + (m === GEO_RADIUS ? ' on' : '') + '" data-r="' + m + '">' + m + ' miles</button>';
+    }).join('');
+    box.querySelectorAll('[data-r]').forEach(function(b){
+      b.onclick = function(){ GEO_RADIUS = Number(b.getAttribute('data-r')); paintRadius(); saveFence(true) };
+    });
+  }
+  function paintRange(){
+    var box = $('#geoRange'); if (!box) return;
+    box.innerHTML = [7,30,90].map(function(d){
+      return '<button type="button" class="chip2' + (d === GEO_DAYS ? ' on' : '') + '" data-d="' + d + '">Last ' + d + ' days</button>';
+    }).join('');
+    box.querySelectorAll('[data-d]').forEach(function(b){
+      b.onclick = function(){ GEO_DAYS = Number(b.getAttribute('data-d')); paintRange(); loadZipTable(); loadCampTable() };
+    });
+  }
+  function buildBrief(f){
+    if (!f || !f.zips || !f.zips.length) return 'Save a fence to build the brief.';
+    return 'Target area: ' + GEO_RADIUS + ' mile radius around ' + (f.center || 'ONBASE') + '\n' +
+      'ZIP codes: ' + f.zips.join(', ') + '\n' +
+      'Exclude everything outside those ZIPs.\n' +
+      'Campaign naming: ONBASE | ' + (f.zips[0] || '') + ' | ' + '{audience} | {placement}\n' +
+      'Daily cap: keep each campaign inside the approved budget, pause any ZIP whose cost per waitlist runs over target.';
+  }
+  function loadGeo(){
+    paintRadius(); paintRange();
+    geoApi('get').then(function(d){
+      if (!d || !d.ok) return;
+      var f = d.fence || {};
+      $('#geoCenter').value = f.center || 'ONBASE, Mesa AZ';
+      $('#geoZips').value = (f.zips || []).join(', ');
+      GEO_RADIUS = f.radius || 25; paintRadius();
+      $('#geoFenceState').textContent = f.saved_at ? ('Saved ' + new Date(f.saved_at).toLocaleString()) : 'Not saved yet.';
+      $('#geoBrief').textContent = buildBrief(f);
+      loadZipTable(); loadCampTable();
+    }).catch(function(){ $('#geoFenceState').textContent = 'Could not reach the server.' });
+  }
+  function saveFence(silent){
+    var zips = ($('#geoZips').value || '').split(/[,\s]+/).filter(function(z){ return /^\d{5}$/.test(z) });
+    var fence = { center: $('#geoCenter').value.trim(), radius: GEO_RADIUS, zips: zips };
+    geoApi('save', { fence: fence }).then(function(d){
+      if (!silent) $('#geoFenceState').textContent = d && d.ok ? 'Saved. The brief below is ready.' : 'Could not save.';
+      $('#geoBrief').textContent = buildBrief(fence);
+      if (d && d.ok) loadZipTable();
+    });
+  }
+  function loadZipTable(){
+    geoApi('zips', { days: GEO_DAYS }).then(function(d){
+      var rows = (d && d.zips) || [];
+      if (!rows.length){ $('#geoZipTbl').innerHTML = '<p class="h">No waitlist leads in this range yet. The ZIP table fills as leads arrive.</p>'; return }
+      $('#geoZipTbl').innerHTML = '<table class="tbl"><tr><th>ZIP</th><th>Area</th><th class="num">Leads</th><th class="num">Cost per lead</th></tr>' +
+        rows.map(function(r){ return '<tr><td><b>' + r.zip + '</b></td><td>' + (r.area || '') + '</td><td class="num">' + r.leads + '</td><td class="num">' + (r.cpl == null ? '—' : money2(r.cpl)) + '</td></tr>' }).join('') + '</table>';
+    });
+  }
+  function loadCampTable(){
+    geoApi('campaigns', { days: GEO_DAYS }).then(function(d){
+      var rows = (d && d.campaigns) || [];
+      if (!rows.length){ $('#geoCampTbl').innerHTML = '<p class="h">Connect Meta or TikTok in Connections and campaign spend appears here.</p>'; return }
+      $('#geoCampTbl').innerHTML = '<table class="tbl"><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost per lead</th></tr>' +
+        rows.map(function(r){ return '<tr><td>' + r.campaign + '</td><td class="num">' + money2(r.spend) + '</td><td class="num">' + (r.leads || 0) + '</td><td class="num">' + (r.cpl == null ? '—' : money2(r.cpl)) + '</td></tr>' }).join('') + '</table>';
+    });
+  }
+  function loadTracking(){
+    geoApi('get').then(function(d){
+      var t = (d && d.tracking) || {};
+      $('#gtmId').value = t.gtm_id || '';
+      $('#ga4Id').value = t.ga4_id || '';
+      $('#trackState').textContent = t.gtm_id ? ('Container ' + t.gtm_id + ' is saved and loads on the waitlist page.') : 'Nothing saved yet.';
+    });
   }
   function openDrawer(){ $('#drawer').classList.add('open') }
   function closeDrawer(){ $('#drawer').classList.remove('open') }
@@ -345,6 +525,20 @@
   $$('[data-close]').forEach(function(el){ el.onclick = closeDrawer });
   $$('.drawer button.nav[data-go]').forEach(function(b){ b.onclick = function(){ go(b.getAttribute('data-go')) } });
 
+
+  var GEO_FN = 'https://superagent-c4c9cb88.base44.app/functions/onbaseGeo';
+  var gf = $('#geoFenceSave'); if (gf) gf.onclick = function(){ saveFence(false) };
+  var gc = $('#geoCopy'); if (gc) gc.onclick = function(){
+    var txt = $('#geoBrief').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    gc.textContent = 'Copied';
+    setTimeout(function(){ gc.textContent = 'Copy brief' }, 1600);
+  };
+  var ts = $('#trackSave'); if (ts) ts.onclick = function(){
+    geoApi('save', { tracking: { gtm_id: $('#gtmId').value.trim(), ga4_id: $('#ga4Id').value.trim() } }).then(function(d){
+      $('#trackState').textContent = d && d.ok ? 'Saved. The waitlist page loads this container on its next visit.' : 'Could not save.';
+    });
+  };
   /* ---------- login ---------- */
   $('#loginForm').addEventListener('submit', async function(e){
     e.preventDefault();
