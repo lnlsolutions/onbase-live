@@ -100,6 +100,38 @@
 </style>
 </head>
 <body>
+<script>
+/* ONBASE tracking, installed once and in the right order:
+   1. dataLayer exists before anything pushes to it
+   2. UTM, gclid, fbclid and ttclid are captured and kept for the visit
+   3. GTM loads from the dashboard config, so tags launch without touching this file */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+window.OBtrack = function(ev, data){ window.dataLayer.push(Object.assign({ event: ev }, data || {})); };
+(function(){
+  var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','ttclid','msclkid'];
+  var saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('ob_attr') || '{}'); } catch(e) { saved = {}; }
+  var q = new URLSearchParams(location.search);
+  keys.forEach(function(k){ var v = q.get(k); if (v) saved[k] = v; });
+  try { sessionStorage.setItem('ob_attr', JSON.stringify(saved)); } catch(e) {}
+  window.OBattr = saved;
+})();
+(function(){
+  fetch('https://superagent-c4c9cb88.base44.app/functions/onbaseTrack', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var id = String((d && d.gtm_id) || '').trim();
+      if (!/^GTM-[A-Z0-9]{4,}$/i.test(id)) { window.OBtrack('waitlist_view', { page: 'waitlist', tracking: 'not_configured' }); return; }
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+      window.OBtrack('waitlist_view', { page: 'waitlist', tracking: 'live' });
+    })
+    .catch(function(){ window.OBtrack('waitlist_view', { page: 'waitlist', tracking: 'offline' }); });
+})();
+</script>
+
 
 <header class="top">
   <div class="wrap bar">
@@ -266,7 +298,7 @@
         zip: document.getElementById('zip').value.trim(),
         role: role,
         goal: document.getElementById('goal').value.trim(),
-        source: a.source, medium: a.medium, campaign: a.campaign,
+        source: a.source || (window.OBattr||{}).utm_source || '', medium: a.medium || (window.OBattr||{}).utm_medium || '', campaign: a.campaign || (window.OBattr||{}).utm_campaign || '',
         content: a.content, landing: a.landing, referrer: a.referrer
       }
     };
@@ -292,24 +324,5 @@
 })();
 </script>
 
-<script>
-/* ONBASE tracking: GTM container comes from the dashboard so tags launch without a code change. */
-window.dataLayer = window.dataLayer || [];
-window.OBtrack = function(ev, data){ try{ window.dataLayer.push(Object.assign({ event: ev }, data || {})) }catch(e){} };
-(function(){
-  fetch('https://superagent-c4c9cb88.base44.app/functions/onbaseGeo', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ action:'get' })
-  }).then(function(r){ return r.json() }).then(function(d){
-    var id = d && d.tracking && d.tracking.gtm_id;
-    if (!id || !/^GTM-[A-Z0-9]+$/i.test(id)) return;
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    var s1 = document.createElement('script');
-    s1.async = true;
-    s1.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
-    document.head.appendChild(s1);
-  }).catch(function(){});
-})();
-</script>
 </body>
 </html>
