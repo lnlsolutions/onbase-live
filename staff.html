@@ -1160,6 +1160,13 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply);
   else apply();
   setTimeout(apply,1200);
+  /* panels redraw as tabs open, so keep the name right */
+  try{
+    var tmr=null;
+    new MutationObserver(function(){
+      clearTimeout(tmr); tmr=setTimeout(apply,120);
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }catch(e){}
 })();
 </script>
 </body>
