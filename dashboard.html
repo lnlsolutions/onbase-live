@@ -1154,6 +1154,10 @@
         n.nodeValue=n.nodeValue.replace(/\bSteve\b/g, name);
       }
     }
+    try{
+      var bell=document.getElementById('obBell');
+      if(bell) bell.setAttribute('aria-label','What '+name+' needs to do');
+    }catch(e){}
     var t=document.querySelector('header .who');
     if(t && !t.textContent.trim()) t.textContent=name;
   }
