@@ -1,185 +1,1166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONBASE | Team</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+<title>ONBASE | Team Dashboard</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://superagent-c4c9cb88.base44.app https://base44.app; base-uri 'none'">
 <style>
-:root{--ink:#12161C;--ink2:#2A323C;--muted:#6B7684;--line:#E4E7EC;--orange:#F26B21;--grey:#8A94A2;--bg:#F7F8FA;--ok:#137A4B;--bad:#B42318}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
-header .mark{width:30px;height:30px;border-radius:8px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-header b{font-size:14px;letter-spacing:.02em}
-header span{display:block;font-size:11px;color:#A9B3C0}
-header .who{margin-left:auto;font-size:12px;color:#A9B3C0;text-align:right}
-main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
-h1{font-size:20px;margin:6px 0 4px;letter-spacing:-.01em}
-p.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.card h2{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
-.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
-.chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#F1F3F6;color:var(--muted);margin-left:auto}
-.chip.ok{background:#E7F6EE;color:var(--ok)}
-.chip.bad{background:#FDECEA;color:var(--bad)}
-label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
-input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,107,33,.14)}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-button{font:inherit;font-weight:700;border-radius:10px;padding:11px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:44px}
-button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
-button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.note{font-size:12.5px;color:var(--muted);margin-top:8px}
-.gate{position:fixed;inset:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-.gate .box{background:#fff;color:var(--ink);border-radius:16px;padding:22px;width:100%;max-width:360px}
-.gate h2{margin:0 0 6px;font-size:17px}
-.gate p{font-size:13px;color:var(--muted);margin:0 0 12px}
-ul.todo{list-style:none;padding:0;margin:0}
-ul.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-ul.todo li:last-child{border-bottom:0}
-ul.todo .dot{width:9px;height:9px;border-radius:99px;background:var(--orange);margin-top:7px;flex:0 0 auto}
-ul.todo .done .dot{background:var(--ok)}
-a{color:var(--orange)}
+  :root{
+    --bg:#08090A; --panel:#121316; --panel-2:#191B1F; --line:rgba(255,255,255,.10);
+    --ink:#F4F5F7; --muted:#9AA0A8; --orange:#FF6A00; --orange-2:#FF8A3D; --grey:#6B7078;
+    --ok:#3FBF7F; --bad:#FF5C4D;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  .hide{display:none!important}
+
+  header.top{position:sticky;top:0;z-index:40;background:rgba(8,9,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:13px}
+  .dot{width:9px;height:9px;border-radius:3px;background:var(--orange);box-shadow:0 0 14px rgba(255,106,0,.7)}
+  .menu-btn{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer}
+
+  .drawer{position:fixed;inset:0;z-index:70;display:none}
+  .drawer.open{display:block}
+  .drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.66)}
+  .drawer .panel{position:absolute;top:0;right:0;height:100%;width:86%;max-width:340px;background:var(--panel);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+  .drawer h4{margin:12px 0 8px;font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .drawer button.nav{text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:12px;border-radius:12px;font-size:15px;font-weight:650;cursor:pointer}
+  .drawer button.nav:hover,.drawer button.nav.on{background:var(--panel-2);border-color:var(--line)}
+  .drawer .close{margin-top:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-weight:700;cursor:pointer}
+  .who{padding:10px 12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-size:12.5px;color:var(--muted);margin-bottom:6px}
+
+  h1{font-size:clamp(24px,6vw,32px);margin:22px 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  .eyebrow{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:800;margin:24px 0 8px}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+  @media(min-width:720px){.kpis{grid-template-columns:repeat(5,1fr)}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .kpi span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .kpi b{font-size:26px;letter-spacing:-.03em}
+  .kpi.hi{border-color:rgba(255,106,0,.45);background:linear-gradient(160deg,rgba(255,106,0,.14),rgba(255,106,0,.03))}
+  .kpi.hi b{color:var(--orange)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .card h3{margin:0 0 3px;font-size:15px;letter-spacing:-.01em}
+  .card p.h{margin:0 0 13px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+  .chip.on{background:rgba(255,106,0,.16);border-color:rgba(255,106,0,.5);color:var(--orange-2)}
+
+  .adgrid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.adgrid{grid-template-columns:repeat(3,1fr)}}
+  .adcard{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .adcard .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .adcard .nm{font-weight:800;font-size:13.5px;letter-spacing:.02em}
+  .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid}
+  .tag.live{color:var(--ok);border-color:rgba(63,191,127,.45);background:rgba(63,191,127,.12)}
+  .tag.off{color:var(--grey);border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+  .tag.bad{color:var(--bad);border-color:rgba(255,92,77,.45);background:rgba(255,92,77,.1)}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .m span{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .m b{font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .adcard .note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .adcard .connect{margin-top:10px;font-size:12px;font-weight:700;color:var(--orange-2);cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+
+  .src{display:flex;flex-direction:column;gap:10px}
+  .src .row{display:grid;grid-template-columns:88px 1fr 40px;align-items:center;gap:10px;font-size:12.5px}
+  .src .track{height:8px;border-radius:99px;background:#0C0D0F;overflow:hidden}
+  .src .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--orange-2))}
+  .src .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+  .trend{display:flex;align-items:flex-end;gap:4px;height:92px;margin-top:6px}
+  .trend i{flex:1;background:linear-gradient(180deg,var(--orange),rgba(255,106,0,.25));border-radius:3px 3px 0 0;min-height:3px}
+
+  .conn{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:820px){.conn{grid-template-columns:1fr 1fr}}
+  .conn .card{margin:0}
+  .field{margin-top:9px}
+  .field label{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  input,select,textarea{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0C0D0F;color:var(--ink)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:inherit;font-weight:700;font-size:13px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+  .btn.primary{background:var(--orange);border-color:var(--orange);color:#0A0A0B}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:7px 10px;font-size:12px;border-radius:8px}
+  .btn:disabled{opacity:.55;cursor:default}
+  .state{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.45}
+  .state.ok{color:var(--ok)}.state.bad{color:var(--bad)}
+
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--muted)}
+  select.sel{padding:6px 8px;font-size:12px;width:auto;min-width:110px}
+  .meta{color:var(--muted);font-size:12.5px}
+
+  .gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#141518,#08090A 60%);padding:20px}
+  .gate .box{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .gate .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;font-size:12px;margin-bottom:14px}
+  .gate h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+  .gate p{margin:0 0 16px;color:var(--muted);font-size:13px}
+  .gate label{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:11px 0 5px}
+  .gate .go{width:100%;margin-top:16px;padding:13px;border-radius:11px;border:0;background:var(--orange);color:#0A0A0B;font-weight:800;font-size:15px;cursor:pointer}
+  .gate .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:16px}
+  .gate .foot{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+
+  /* ---------- iOS and small-screen polish ---------- */
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px !important}
+  button,.drawer button.nav{min-height:44px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip2{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:650;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+  .chip2.on{background:var(--orange);border-color:var(--orange);color:#120800}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .brief{white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.55;color:var(--ink)}
+  @supports (-webkit-touch-callout:none){
+    .drawer .panel{padding-bottom:calc(20px + env(safe-area-inset-bottom));height:100dvh;max-height:100dvh}
+    header.top{padding-top:env(safe-area-inset-top)}
+    .wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="mark">O</div>
-  <div><b>ONBASE ATHLETE</b><span>team dashboard</span></div>
-  <div class="who" id="who">&nbsp;</div>
+<script>
+/* obLinkBootstrap: a ?k= link signs the person in and drops them straight in */
+(function(){
+  var q=null;
+  try{ q=new URLSearchParams(location.search).get('k'); }catch(e){}
+  function kill(){
+    var g=document.getElementById('gate');
+    if(g){ g.style.display='none'; g.setAttribute('aria-hidden','true'); }
+    document.documentElement.setAttribute('data-signedin','1');
+  }
+  try{
+    if(q){ localStorage.setItem('onbase_token',q); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+    var t=''; try{ t=localStorage.getItem('onbase_token')||''; }catch(e){}
+    if(t){ kill(); document.addEventListener('DOMContentLoaded',kill); window.addEventListener('load',kill); setTimeout(kill,400); setTimeout(kill,1500); }
+  }catch(e){}
+})();
+</script>
+<style>html[data-signedin="1"] #gate{display:none !important}</style>
+
+
+<div class="gate" id="gate">
+  <div class="box">
+    <div class="logo"><span class="dot"></span>ONBASE · ADMIN</div>
+    <h2>Sign in</h2>
+    <p>Live waitlist, ads and connections for ONBASE Athlete.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="text" autocomplete="username" inputmode="email" placeholder="you@onbaseathlete.com" />
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password" />
+      <button class="go" id="loginBtn" type="submit">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    <div class="foot">Steve and staff only. Credentials are checked on the server, never in this page.</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="dot"></span>ONBASE</div>
+    <button class="menu-btn" id="menuBtn">Menu ▾</button>
+  </div>
 </header>
 
-<div class="gate" id="gate"><div class="box">
-  <h2>ONBASE team sign in</h2>
-  <p>Use your link from Kelsey, or type the team code.</p>
-  <label for="code">Team code</label>
-  <input id="code" placeholder="Enter code" autocomplete="off">
-  <div class="row"><button class="primary" style="width:100%" onclick="unlock()">Open dashboard</button></div>
-  <div class="note" id="gateErr"></div>
-</div></div>
+<div class="drawer" id="drawer">
+  <div class="scrim" data-close></div>
+  <nav class="panel">
+    <div class="who" id="whoBox">Signed in</div>
+    <h4>Dashboard</h4>
+    <button class="nav on" data-go="overview">Overview</button>
+    <button class="nav" data-go="ads">Ads</button>
+    <button class="nav" data-go="leads">Leads</button>
+    <button class="nav" data-go="connections">Connections</button>
+    <button class="nav" data-go="geo">ZIP and geo</button>
+    <button class="nav" data-go="tracking">Tracking</button>
+    <h4>Actions</h4>
+    <button class="nav" id="dRefresh">Refresh now</button>
+    <button class="nav" id="dSync">Push new leads to HubSpot</button>
+    <button class="nav" id="dPull">Pull contacts from HubSpot</button>
+    <button class="nav" id="dExport">Export CSV</button>
+    <button class="nav" id="dPassword">Change password</button>
+    <button class="nav" id="dLogout">Sign out</button>
+    <button class="close" data-close>Close</button>
+  </nav>
+</div>
 
-<main>
-  <h1>Connect your accounts</h1>
-  <p class="lead">Paste each account once and press Save. Nothing else on this page needs setting up. If a card says connected, you are done with it.</p>
+<main class="wrap">
 
-  <div id="cards"></div>
+  <section id="v-overview">
+    <h1>Waitlist dashboard</h1>
+    <p class="sub">Every number here is pulled live. Nothing on this screen is sample data.</p>
 
-  <div class="card">
-    <h2>What still needs doing</h2>
-    <p class="hint">This list updates itself as cards get connected.</p>
-    <ul class="todo" id="todo"></ul>
-  </div>
+    <div class="kpis">
+      <div class="kpi hi"><span>Total waitlist</span><b id="kTotal">–</b></div>
+      <div class="kpi"><span>Today</span><b id="kToday">–</b></div>
+      <div class="kpi"><span>Last 7 days</span><b id="k7">–</b></div>
+      <div class="kpi"><span>Contacted</span><b id="kContacted">–</b></div>
+      <div class="kpi"><span>Joined</span><b id="kJoined">–</b></div>
+    </div>
+
+    <div class="card">
+      <h3>Where leads come from</h3>
+      <p class="h">Attributed from the ad's UTM tags on the waitlist page.</p>
+      <div class="src" id="sourcesList"><div class="meta">No leads yet.</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Last 14 days</h3>
+      <p class="h">New waitlist signups per day.</p>
+      <div class="trend" id="trend"></div>
+      <div class="meta" style="display:flex;justify-content:space-between;margin-top:8px"><span id="tStart">–</span><span>today</span></div>
+    </div>
+
+    <div class="card">
+      <h3>What to do next</h3>
+      <p class="h">Straight from the data, not a checklist.</p>
+      <div id="nextSteps" class="meta">Loading…</div>
+    </div>
+  </section>
+
+  <section id="v-ads" class="hide">
+    <h1>Ads</h1>
+    <p class="sub">Spend, reach, clicks and cost per waitlist, straight from Meta and TikTok once connected.</p>
+    <div class="chips" id="rangeChips">
+      <button class="chip on" data-days="7">Last 7 days</button>
+      <button class="chip" data-days="30">Last 30 days</button>
+      <button class="chip" data-days="90">Last 90 days</button>
+    </div>
+    <div class="adgrid" id="adCards"></div>
+    <div class="card" style="margin-top:14px">
+      <h3>Cost per waitlist</h3>
+      <p class="h">Total spend divided by waitlist signups in the same window, per channel.</p>
+      <div id="cplBox" class="meta">Loading…</div>
+    </div>
+    <div class="card">
+      <h3>Leads by source, same window</h3>
+      <p class="h">What the ads actually produced.</p>
+      <div class="src" id="adsSources"><div class="meta">No leads in this window.</div></div>
+    </div>
+  </section>
+
+  <section id="v-leads" class="hide">
+    <h1>Leads</h1>
+    <p class="sub">Every real submission. Change status as you work each one.</p>
+    <div class="toolbar" style="margin-bottom:12px">
+      <button class="btn sm" id="refreshBtn">Refresh</button>
+      <button class="btn sm" id="exportBtn2">Export CSV</button>
+      <span class="meta" id="countTag">–</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Name</th><th>Contact</th><th>Role</th><th>Source</th><th>Campaign</th><th>Status</th><th>HubSpot</th><th>Added</th></tr></thead>
+        <tbody id="leadBody"><tr><td colspan="8" class="meta">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="v-connections" class="hide">
+    <h1>Connections</h1>
+    <p class="sub">Add each account once. Everything is stored on the server and never shown back in full. Test saves you from guessing.</p>
+    <div class="conn">
+
+      <div class="card" data-prov="hubspot">
+        <h3>HubSpot</h3>
+        <p class="h">Steve's portal. Private app token with contact scope.</p>
+        <div class="field"><label>Private app token</label><input data-f="token" type="password" placeholder="pat-na1-…"></div>
+        <div class="field"><label>Portal ID (optional)</label><input data-f="portal_id" placeholder="12345678"></div>
+        <div class="toolbar"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="test">Test</button><button class="btn ghost" data-act="remove">Remove</button></div>
+        <div class="state" data-state>Not connected</div>
+      </div>
+
+      <div class="card" data-prov="meta">
+        <h3>Meta Ads</h3>
+        <p class="h">Ad account ID and a system user access token with ads_read.</p>
+        <div class="field"><label>Ad account ID</label><input data-f="ad_account_id" placeholder="act_1234567890"></div>
+        <div class="field"><label>Access token</label><input data-f="access_token" type="password" placeholder="EAAG…"></div>
+        <div class="field"><label>Pixel ID (optional)</label><input data-f="pixel_id" placeholder="987654321"></div>
+        <div class="toolbar"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="test">Test</button><button class="btn ghost" data-act="remove">Remove</button></div>
+        <div class="state" data-state>Not connected</div>
+      </div>
+
+      <div class="card" data-prov="tiktok">
+        <h3>TikTok Ads</h3>
+        <p class="h">Advertiser ID and access token from TikTok for Business.</p>
+        <div class="field"><label>Advertiser ID</label><input data-f="advertiser_id" placeholder="7123456789012345678"></div>
+        <div class="field"><label>Access token</label><input data-f="access_token" type="password" placeholder="Token from TikTok for Business"></div>
+        <div class="toolbar"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="test">Test</button><button class="btn ghost" data-act="remove">Remove</button></div>
+        <div class="state" data-state>Not connected</div>
+      </div>
+
+      <div class="card" data-prov="gmail">
+        <h3>Gmail</h3>
+        <p class="h">Sending mailbox. App password is enough, OAuth is supported too.</p>
+        <div class="field"><label>Mailbox</label><input data-f="email" placeholder="steve@onbaseathlete.com"></div>
+        <div class="field"><label>App password</label><input data-f="app_password" type="password" placeholder="16 characters from Google"></div>
+        <div class="field"><label>From name</label><input data-f="from_name" placeholder="ONBASE Athlete"></div>
+        <div class="field"><label>OAuth client ID (optional)</label><input data-f="client_id" placeholder="…apps.googleusercontent.com"></div>
+        <div class="field"><label>OAuth client secret (optional)</label><input data-f="client_secret" type="password" placeholder="GOCSPX-…"></div>
+        <div class="field"><label>Refresh token (optional)</label><input data-f="refresh_token" type="password" placeholder="1//…"></div>
+        <div class="toolbar"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="test">Test</button><button class="btn ghost" data-act="remove">Remove</button></div>
+        <div class="state" data-state>Not connected</div>
+      </div>
+
+      <div class="card" data-prov="telnyx">
+        <h3>Telnyx</h3>
+        <p class="h">Texting number. API key plus the messaging profile it belongs to.</p>
+        <div class="field"><label>API key</label><input data-f="api_key" type="password" placeholder="KEY019…"></div>
+        <div class="field"><label>Messaging profile ID</label><input data-f="messaging_profile_id" placeholder="40017…"></div>
+        <div class="field"><label>Phone number</label><input data-f="phone_number" placeholder="+14805551234"></div>
+        <div class="toolbar"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="test">Test</button><button class="btn ghost" data-act="remove">Remove</button></div>
+        <div class="state" data-state>Not connected</div>
+      </div>
+
+      <div class="card">
+        <h3>Google Ads</h3>
+        <p class="h">Needs a developer token and OAuth from the Google Ads account. Not wired yet, so it is not asked for here.</p>
+        <div class="state">Waiting on Google Ads access</div>
+      </div>
+
+    </div>
+  </section>
+  <section id="v-geo" class="hide">
+    <h1>ZIP and geo</h1>
+    <p class="sub">Where the ads are allowed to run, and what each ZIP sends back.</p>
+
+    <div class="card">
+      <h3>Geo fence</h3>
+      <p class="h">The area your ads may reach. Save it once and it drives the targeting brief below.</p>
+      <label for="geoCenter">Center of the fence</label>
+      <input id="geoCenter" placeholder="ONBASE, Mesa AZ" />
+      <label>Radius</label>
+      <div class="chips" id="geoRadius"></div>
+      <label for="geoZips">ZIP codes</label>
+      <textarea id="geoZips" rows="3" placeholder="85234, 85201, 85212"></textarea>
+      <button class="btn primary" id="geoFenceSave" type="button">Save fence</button>
+      <p class="h" id="geoFenceState">Not saved yet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Leads by ZIP</h3>
+      <p class="h">Every waitlist lead counted by ZIP. Spend is the fence total, since Meta and TikTok do not report spend per ZIP.</p>
+      <div class="chips" id="geoRange"></div>
+      <div id="geoZipTbl"></div>
+    </div>
+
+    <div class="card">
+      <h3>Campaigns and spend</h3>
+      <p class="h">Live spend and cost per waitlist by campaign, from Meta and TikTok once they are connected.</p>
+      <div id="geoCampTbl"></div>
+    </div>
+
+    <div class="card">
+      <h3>Targeting brief</h3>
+      <p class="h">Paste this into Meta or TikTok when you build the ad set.</p>
+      <div class="brief" id="geoBrief">Save a fence to build the brief.</div>
+      <button class="btn" id="geoCopy" type="button">Copy brief</button>
+    </div>
+  </section>
+
+  <section id="v-tracking" class="hide">
+    <h1>Tracking</h1>
+    <p class="sub">One place for Google Tag Manager and GA4, so tags are ready to launch and every lead is attributed.</p>
+
+    <div class="card">
+      <h3>Tag Manager</h3>
+      <p class="h">Paste the container and measurement IDs. They are stored on the server and the waitlist page loads them on its next visit.</p>
+      <label for="gtmId">GTM container ID</label>
+      <input id="gtmId" placeholder="GTM-XXXXXXX" />
+      <label for="ga4Id">GA4 measurement ID</label>
+      <input id="ga4Id" placeholder="G-XXXXXXXXXX" />
+      <button class="btn primary" id="trackSave" type="button">Save tracking</button>
+      <p class="h" id="trackState">Nothing saved yet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Events already firing</h3>
+      <p class="h">The pages push these to the data layer, so GTM can catch them the moment the container is live.</p>
+      <table class="tbl">
+        <tr><th>Event</th><th>When it fires</th></tr>
+        <tr><td><b>waitlist_submit</b></td><td>A waitlist form is completed, with source, campaign and ZIP.</td></tr>
+        <tr><td><b>lead_status</b></td><td>Steve changes a lead's status in the dashboard.</td></tr>
+        <tr><td><b>connection_test</b></td><td>A source passes its test in Connections.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Launch checklist</h3>
+      <p class="h">Three steps and tracking is live.</p>
+      <table class="tbl">
+        <tr><td><b>1</b></td><td>Create the container in tagmanager.google.com, then paste the ID above.</td></tr>
+        <tr><td><b>2</b></td><td>Add tags for the events listed here, plus the Meta and TikTok pixels.</td></tr>
+        <tr><td><b>3</b></td><td>Publish the container, then open the waitlist and submit a test lead.</td></tr>
+      </table>
+    </div>
+  </section>
+
+
 </main>
+</div>
 
 <script>
-var API='https://superagent-c4c9cb88.base44.app/functions/onbaseConnections';
-var CODE='onbase2026';
-var KEY='ob_token';
-var PROVIDERS=[
-  {p:'hubspot',title:'HubSpot',hint:'Paste your HubSpot private app token. Steve uses HubSpot for contacts and deals.',
-   fields:[{k:'token',label:'Private app token',secret:true,ph:'pat-na1-...'}]},
-  {p:'gmail',title:'Google / Gmail',hint:'Your Gmail address and a 16 character Google app password. Steve uses Gmail for mail and Drive files.',
-   fields:[{k:'email',label:'Gmail address',ph:'name@onbaseathlete.com'},{k:'app_password',label:'Google app password',secret:true,ph:'16 characters'}]},
-  {p:'meta',title:'Meta Ads',hint:'Optional. Only if you run the ads.',
-   fields:[{k:'access_token',label:'Access token',secret:true,ph:'EAAG...'},{k:'ad_account_id',label:'Ad account ID',ph:'act_1234567890'}]},
-  {p:'tiktok',title:'TikTok Ads',hint:'Optional. Only if you run the ads.',
-   fields:[{k:'access_token',label:'Access token',secret:true},{k:'advertiser_id',label:'Advertiser ID'}]}
-];
+(function(){
+  var API = 'https://superagent-c4c9cb88.base44.app/functions/onbaseApi';
+  var CONN = 'https://superagent-c4c9cb88.base44.app/functions/onbaseConnections';
+  var TKEY = 'onbase_token';
+  var state = { leads: [], sources: [], days: 7, ads: null, user: null };
 
-function tok(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
-function setTok(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
-function post(body){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}); }
+  function token(){ try{ return localStorage.getItem(TKEY) || '' }catch(e){ return '' } }
+  function setToken(t){ try{ localStorage.setItem(TKEY, t) }catch(e){} }
+  function clearToken(){ try{ localStorage.removeItem(TKEY) }catch(e){} }
+  function $(s,r){ return (r||document).querySelector(s) }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)) }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function money(n){ return '$' + Math.round(Number(n)||0).toLocaleString() }
+  function num(n){ return (Number(n)||0).toLocaleString() }
+  function short(iso){ if(!iso) return '–'; var d=new Date(iso); return isNaN(d)?'–':d.toLocaleDateString(undefined,{month:'short',day:'numeric'}) }
 
-(function boot(){
-  try{
-    var q=new URLSearchParams(location.search).get('k');
-    if(q){ setTok(q); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
-  }catch(e){}
-  if(tok()){ open_(); }
-})();
+  async function api(url, action, payload){
+    var res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({ action: action, token: token() }, payload || {})) });
+    var d = {};
+    try { d = await res.json() } catch(e){ d = { ok:false, error:'Bad response' } }
+    if (res.status === 401) { showGate(); throw new Error('unauthorized') }
+    return d;
+  }
 
-function unlock(){
-  var v=(document.getElementById('code').value||'').trim().toLowerCase();
-  if(v===CODE){ open_(); }
-  else { document.getElementById('gateErr').textContent='That code is not right.'; }
-}
-function open_(){
-  var g=document.getElementById('gate'); if(g) g.remove();
-  document.documentElement.setAttribute('data-open','1');
-  paint();
-}
+  function showGate(){ $('#gate').classList.remove('hide'); $('#app').classList.add('hide') }
+  function showApp(){ $('#gate').classList.add('hide'); $('#app').classList.remove('hide') }
 
-function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+  /* ---------- view switching ---------- */
+  var VIEWS = ['overview','ads','leads','connections','geo','tracking'];
+  function go(v){
+    if (VIEWS.indexOf(v) < 0) return;
+    VIEWS.forEach(function(k){ $('#v-' + k).classList.toggle('hide', k !== v) });
+    $$('.drawer button.nav[data-go]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go') === v) });
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (v === 'ads') loadAds();
+    if (v === 'connections') loadConns();
+    if (v === 'leads') renderLeads();
+    if (v === 'geo') loadGeo();
+    if (v === 'tracking') loadTracking();
+  }
 
-var STATE={};
-function paint(){
-  var rows=Object.keys(STATE).length?STATE:{};
-  document.getElementById('cards').innerHTML=PROVIDERS.map(function(def){
-    var row=(STATE[def.p]&&STATE[def.p][0])||STATE[def.p]||{};
-    var st=(row&&row.status)||'untested';
-    var cls=st==='connected'?'ok':(st==='error'?'bad':'');
-    var label=st==='connected'?'connected':(st==='error'?'check it':'not connected');
-    var f=(row&&row.fields)||{};
-    return '<div class="card"><h2>'+def.title+'<span class="chip '+cls+'">'+label+'</span></h2>'+
-      '<p class="hint">'+def.hint+'</p>'+
-      def.fields.map(function(fd){
-        var val=f[fd.k]||'';
-        var masked=fd.secret&&/•/.test(val);
-        return '<label>'+fd.label+'</label><input data-p="'+def.p+'" data-k="'+fd.k+'" '+(fd.secret?'type="password"':'')+
-          ' value="'+esc(val)+'" placeholder="'+esc(fd.ph||'')+'"'+(masked?' data-keep="1"':'')+'>';
-      }).join('')+
-      '<div class="row"><button class="primary" onclick="save(\''+def.p+'\')">Save</button>'+
-      '<button onclick="test(\''+def.p+'\')">Test</button></div>'+
-      (row&&row.detail?'<div class="note">'+esc(row.detail)+'</div>':'')+
-      '</div>';
-  }).join('');
-  renderTodo();
-}
+  /* ---------- ZIP and geo, tracking ---------- */
+  var GEO_DAYS = 30, GEO_RADIUS = 25;
+  function geoApi(action, payload){
+    return fetch(GEO_FN, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({ action: action, token: token() }, payload || {})) })
+      .then(function(r){ return r.json() });
+  }
+  function money2(n){ return '$' + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 }) }
 
-function gather(p){
-  var out={};
-  document.querySelectorAll('input[data-p="'+p+'"]').forEach(function(i){
-    if(i.getAttribute('data-keep')) return;
-    var v=(i.value||'').trim(); if(v) out[i.getAttribute('data-k')]=v;
+  function paintRadius(){
+    var box = $('#geoRadius'); if (!box) return;
+    box.innerHTML = [10,15,25,50].map(function(m){
+      return '<button type="button" class="chip2' + (m === GEO_RADIUS ? ' on' : '') + '" data-r="' + m + '">' + m + ' miles</button>';
+    }).join('');
+    box.querySelectorAll('[data-r]').forEach(function(b){
+      b.onclick = function(){ GEO_RADIUS = Number(b.getAttribute('data-r')); paintRadius(); saveFence(true) };
+    });
+  }
+  function paintRange(){
+    var box = $('#geoRange'); if (!box) return;
+    box.innerHTML = [7,30,90].map(function(d){
+      return '<button type="button" class="chip2' + (d === GEO_DAYS ? ' on' : '') + '" data-d="' + d + '">Last ' + d + ' days</button>';
+    }).join('');
+    box.querySelectorAll('[data-d]').forEach(function(b){
+      b.onclick = function(){ GEO_DAYS = Number(b.getAttribute('data-d')); paintRange(); loadZipTable(); loadCampTable() };
+    });
+  }
+  function buildBrief(f){
+    if (!f || !f.zips || !f.zips.length) return 'Save a fence to build the brief.';
+    return 'Target area: ' + GEO_RADIUS + ' mile radius around ' + (f.center || 'ONBASE') + '\n' +
+      'ZIP codes: ' + f.zips.join(', ') + '\n' +
+      'Exclude everything outside those ZIPs.\n' +
+      'Campaign naming: ONBASE | ' + (f.zips[0] || '') + ' | ' + '{audience} | {placement}\n' +
+      'Daily cap: keep each campaign inside the approved budget, pause any ZIP whose cost per waitlist runs over target.';
+  }
+  function loadGeo(){
+    paintRadius(); paintRange();
+    geoApi('get').then(function(d){
+      if (!d || !d.ok) return;
+      var f = d.fence || {};
+      $('#geoCenter').value = f.center || 'ONBASE, Mesa AZ';
+      $('#geoZips').value = (f.zips || []).join(', ');
+      GEO_RADIUS = f.radius || 25; paintRadius();
+      $('#geoFenceState').textContent = f.saved_at ? ('Saved ' + new Date(f.saved_at).toLocaleString()) : 'Not saved yet.';
+      $('#geoBrief').textContent = buildBrief(f);
+      loadZipTable(); loadCampTable();
+    }).catch(function(){ $('#geoFenceState').textContent = 'Could not reach the server.' });
+  }
+  function saveFence(silent){
+    var zips = ($('#geoZips').value || '').split(/[,\s]+/).filter(function(z){ return /^\d{5}$/.test(z) });
+    var fence = { center: $('#geoCenter').value.trim(), radius: GEO_RADIUS, zips: zips };
+    geoApi('save', { fence: fence }).then(function(d){
+      if (!silent) $('#geoFenceState').textContent = d && d.ok ? 'Saved. The brief below is ready.' : 'Could not save.';
+      $('#geoBrief').textContent = buildBrief(fence);
+      if (d && d.ok) loadZipTable();
+    });
+  }
+  function loadZipTable(){
+    geoApi('zips', { days: GEO_DAYS }).then(function(d){
+      var rows = (d && d.zips) || [];
+      if (!rows.length){ $('#geoZipTbl').innerHTML = '<p class="h">No waitlist leads in this range yet. The ZIP table fills as leads arrive.</p>'; return }
+      $('#geoZipTbl').innerHTML = '<table class="tbl"><tr><th>ZIP</th><th>Area</th><th class="num">Leads</th><th class="num">Cost per lead</th></tr>' +
+        rows.map(function(r){ return '<tr><td><b>' + r.zip + '</b></td><td>' + (r.area || '') + '</td><td class="num">' + r.leads + '</td><td class="num">' + (r.cpl == null ? '—' : money2(r.cpl)) + '</td></tr>' }).join('') + '</table>';
+    });
+  }
+  function loadCampTable(){
+    geoApi('campaigns', { days: GEO_DAYS }).then(function(d){
+      var rows = (d && d.campaigns) || [];
+      if (!rows.length){ $('#geoCampTbl').innerHTML = '<p class="h">Connect Meta or TikTok in Connections and campaign spend appears here.</p>'; return }
+      $('#geoCampTbl').innerHTML = '<table class="tbl"><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost per lead</th></tr>' +
+        rows.map(function(r){ return '<tr><td>' + r.campaign + '</td><td class="num">' + money2(r.spend) + '</td><td class="num">' + (r.leads || 0) + '</td><td class="num">' + (r.cpl == null ? '—' : money2(r.cpl)) + '</td></tr>' }).join('') + '</table>';
+    });
+  }
+  function loadTracking(){
+    geoApi('get').then(function(d){
+      var t = (d && d.tracking) || {};
+      $('#gtmId').value = t.gtm_id || '';
+      $('#ga4Id').value = t.ga4_id || '';
+      $('#trackState').textContent = t.gtm_id ? ('Container ' + t.gtm_id + ' is saved and loads on the waitlist page.') : 'Nothing saved yet.';
+    });
+  }
+  function openDrawer(){ $('#drawer').classList.add('open') }
+  function closeDrawer(){ $('#drawer').classList.remove('open') }
+  $('#menuBtn').onclick = openDrawer;
+  $$('[data-close]').forEach(function(el){ el.onclick = closeDrawer });
+  $$('.drawer button.nav[data-go]').forEach(function(b){ b.onclick = function(){ go(b.getAttribute('data-go')) } });
+
+
+  var GEO_FN = 'https://superagent-c4c9cb88.base44.app/functions/onbaseGeo';
+  var gf = $('#geoFenceSave'); if (gf) gf.onclick = function(){ saveFence(false) };
+  var gc = $('#geoCopy'); if (gc) gc.onclick = function(){
+    var txt = $('#geoBrief').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    gc.textContent = 'Copied';
+    setTimeout(function(){ gc.textContent = 'Copy brief' }, 1600);
+  };
+  var ts = $('#trackSave'); if (ts) ts.onclick = function(){
+    geoApi('save', { tracking: { gtm_id: $('#gtmId').value.trim(), ga4_id: $('#ga4Id').value.trim() } }).then(function(d){
+      $('#trackState').textContent = d && d.ok ? 'Saved. The waitlist page loads this container on its next visit.' : 'Could not save.';
+    });
+  };
+  /* ---------- login ---------- */
+  $('#loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = $('#loginBtn'), err = $('#loginErr');
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in…';
+    try{
+      var res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ action:'login', email: $('#email').value.trim(), password: $('#password').value }) });
+      var d = await res.json();
+      if (!d.ok) throw new Error(d.error || 'Sign in failed');
+      setToken(d.token);
+      showApp();
+      await boot();
+    }catch(ex){
+      err.textContent = String(ex.message || 'Could not sign in');
+    }finally{
+      btn.disabled = false; btn.textContent = 'Sign in';
+    }
   });
-  return out;
-}
-function save(p){
-  var fields=gather(p);
-  if(!Object.keys(fields).length){ alert('Fill the fields first, then press Save.'); return; }
-  post({action:'save',token:tok(),provider:p,fields:fields}).then(function(d){
-    if(!d.ok){ alert(d.error||'Could not save.'); return; }
-    alert('Saved. Now press Test to check it.');
-    load();
-  }).catch(function(){ alert('Could not reach the server.'); });
-}
-function test(p){
-  post({action:'test',token:tok(),provider:p}).then(function(d){
-    alert(d.ok?(d.detail||'It works.'):('Not working yet: '+(d.detail||d.error||'no reason given')));
-    load();
-  }).catch(function(){ alert('Could not reach the server.'); });
-}
-function load(){
-  if(!tok()) return;
-  post({action:'status',token:tok()}).then(function(d){
-    if(!d.ok){ return; }
-    STATE={};
-    (d.sources||[]).forEach(function(s){ STATE[s.provider]=s; });
-    paint();
-  }).catch(function(){});
-}
-function renderTodo(){
-  var items=PROVIDERS.map(function(def){
-    var row=STATE[def.p]||{};
-    var ok=row.status==='connected';
-    return {t:def.title, ok:ok, optional:(def.p==='meta'||def.p==='tiktok')};
-  }).filter(function(x){ return !x.ok; });
-  var ul=document.getElementById('todo');
-  if(!items.length){ ul.innerHTML='<li class="done"><span class="dot"></span><span>Everything is connected. Nothing left for you here.</span></li>'; return; }
-  ul.innerHTML=items.map(function(x){
-    return '<li><span class="dot"></span><span><b>'+x.t+'</b>'+(x.optional?' (optional)':'')+': paste the details above and press Save, then Test.</span></li>';
-  }).join('');
-}
+
+  function logout(){ clearToken(); showGate(); }
+
+  /* ---------- leads + overview ---------- */
+  async function loadLeads(){
+    var d = await api(API, 'list');
+    if (!d.ok) throw new Error(d.error || 'Could not load leads');
+    state.leads = d.leads || d.rows || [];
+    if (d.stats) state.stats = d.stats;
+    renderOverview();
+    renderLeads();
+    return d;
+  }
+
+  function counts(){
+    var l = state.leads, now = new Date();
+    var today = l.filter(function(x){ var d=new Date(x.created_date||x.added||0); return d.toDateString()===now.toDateString() }).length;
+    var week = l.filter(function(x){ var d=new Date(x.created_date||x.added||0); return (now-d)/864e5 <= 7 }).length;
+    var contacted = l.filter(function(x){ return /contact/i.test(String(x.status||'')) }).length;
+    var joined = l.filter(function(x){ return /join|member|won/i.test(String(x.status||'')) }).length;
+    return { total:l.length, today:today, week:week, contacted:contacted, joined:joined };
+  }
+
+  function sourceMix(){
+    var m = {};
+    state.leads.forEach(function(l){
+      var s = String(l.source || l.medium || 'direct').toLowerCase() || 'direct';
+      m[s] = (m[s] || 0) + 1;
+    });
+    return m;
+  }
+
+  function renderOverview(){
+    var c = counts();
+    $('#kTotal').textContent = c.total;
+    $('#kToday').textContent = c.today;
+    $('#k7').textContent = c.week;
+    $('#kContacted').textContent = c.contacted;
+    $('#kJoined').textContent = c.joined;
+
+    var mix = sourceMix(), keys = Object.keys(mix).sort(function(a,b){ return mix[b]-mix[a] });
+    var max = Math.max.apply(null, keys.map(function(k){ return mix[k] }).concat([1]));
+    $('#sourcesList').innerHTML = keys.length
+      ? keys.map(function(k){
+          return '<div class="row"><span>' + esc(k) + '</span><div class="track"><div class="fill" style="width:' + Math.round(mix[k]/max*100) + '%"></div></div><span class="n">' + mix[k] + '</span></div>';
+        }).join('')
+      : '<div class="meta">No leads yet. They appear here the moment someone joins the waitlist.</div>';
+
+    var days = [], today = new Date();
+    for (var i = 13; i >= 0; i--){
+      var d = new Date(today.getTime() - i*864e5);
+      var n = state.leads.filter(function(x){ var t=new Date(x.created_date||x.added||0); return t.toDateString()===d.toDateString() }).length;
+      days.push(n);
+    }
+    var peak = Math.max.apply(null, days.concat([1]));
+    $('#trend').innerHTML = days.map(function(n){ return '<i style="height:' + Math.max(3, Math.round(n/peak*100)) + '%"></i>' }).join('');
+    $('#tStart').textContent = short(new Date(today.getTime() - 13*864e5).toISOString());
+
+    var steps = [];
+    if (!state.leads.length) steps.push('Nothing on the waitlist yet. Share the waitlist link so the first ad click has somewhere to land.');
+    if (c.total && c.contacted === 0) steps.push('None of the ' + c.total + ' waitlist leads are marked contacted yet. Open Leads and work down the list.');
+    if (state.ads && state.ads.channels){
+      var missing = state.ads.channels.filter(function(ch){ return !ch.connected }).map(function(ch){ return ch.channel });
+      if (missing.length) steps.push('Not connected yet: ' + missing.join(', ') + '. Add the accounts under Connections so spend and cost per lead stop being a guess.');
+    }
+    if (!steps.length) steps.push('Everything connected and every lead worked. Keep the ads running and watch cost per waitlist on the Ads tab.');
+    $('#nextSteps').innerHTML = steps.map(function(s){ return '<div style="margin-bottom:7px">• ' + esc(s) + '</div>' }).join('');
+  }
+
+  function renderLeads(){
+    var body = $('#leadBody');
+    if (!state.leads.length){ body.innerHTML = '<tr><td colspan="8" class="meta">No leads yet.</td></tr>'; $('#countTag').textContent = '0 leads'; return }
+    $('#countTag').textContent = state.leads.length + ' leads';
+    var opts = ['New','Contacted','Tour booked','Joined','Not a fit'];
+    body.innerHTML = state.leads.map(function(l){
+      var name = esc(l.name || ((l.first_name||'') + ' ' + (l.last_name||'')).trim() || 'Unnamed');
+      var contact = [l.phone, l.email].filter(Boolean).map(esc).join('<br>');
+      var cur = String(l.status || 'New');
+      return '<tr>' +
+        '<td><b>' + name + '</b><div class="meta">' + esc(l.zip || '') + '</div></td>' +
+        '<td>' + (contact || '<span class="meta">–</span>') + '</td>' +
+        '<td>' + esc(l.role || '–') + '</td>' +
+        '<td><span class="pill">' + esc(l.source || 'direct') + '</span></td>' +
+        '<td class="meta">' + esc(l.campaign || '–') + '</td>' +
+        '<td><select class="sel" data-id="' + esc(l.id) + '">' + opts.map(function(o){ return '<option' + (o===cur?' selected':'') + '>' + o + '</option>' }).join('') + '</select></td>' +
+        '<td>' + (l.hubspot_id ? '<span class="pill">yes</span>' : '<span class="meta">no</span>') + '</td>' +
+        '<td class="meta">' + short(l.created_date || l.added) + '</td>' +
+      '</tr>';
+    }).join('');
+    $$('#leadBody select').forEach(function(sel){
+      sel.onchange = async function(){
+        sel.disabled = true;
+        try{ await api(API, 'update', { id: sel.getAttribute('data-id'), status: sel.value }); await loadLeads(); }
+        catch(e){ sel.disabled = false }
+      };
+    });
+  }
+
+  /* ---------- ads ---------- */
+  async function loadAds(){
+    var cards = $('#adCards');
+    cards.innerHTML = '<div class="card"><div class="meta">Pulling live numbers…</div></div>';
+    try{
+      var d = await api(CONN, 'ads', { days: state.days });
+      state.ads = d;
+      var chans = (d.channels || []);
+      cards.innerHTML = chans.map(function(ch){
+        var tag = !ch.connected ? '<span class="tag off">Not connected</span>' : (ch.error ? '<span class="tag bad">Needs attention</span>' : '<span class="tag live">Live</span>');
+        var spend = ch.connected ? money(ch.spend) : '–';
+        var impr = ch.connected ? num(ch.impressions) : '–';
+        var clicks = ch.connected ? num(ch.clicks) : '–';
+        var ctr = (ch.connected && ch.impressions) ? (ch.clicks/ch.impressions*100).toFixed(2) + '%' : '–';
+        return '<div class="adcard">' +
+          '<div class="top"><span class="nm">' + esc(ch.channel) + '</span>' + tag + '</div>' +
+          '<div class="metrics">' +
+            '<div class="m"><span>Spend</span><b>' + spend + '</b></div>' +
+            '<div class="m"><span>Impressions</span><b>' + impr + '</b></div>' +
+            '<div class="m"><span>Clicks</span><b>' + clicks + '</b></div>' +
+            '<div class="m"><span>CTR</span><b>' + ctr + '</b></div>' +
+          '</div>' +
+          (ch.error ? '<div class="note">' + esc(ch.error) + '</div>' : '') +
+          (!ch.connected ? '<button class="connect" data-goto="connections">Connect ' + esc(ch.channel) + ' →</button>' : '') +
+        '</div>';
+      }).join('');
+      $$('#adCards [data-goto]').forEach(function(b){ b.onclick = function(){ go(b.getAttribute('data-goto')) } });
+
+      var totalSpend = chans.reduce(function(s,c){ return s + (c.connected ? Number(c.spend||0) : 0) }, 0);
+      var leadsTotal = d.leads_total || 0;
+      var cpl = leadsTotal ? totalSpend / leadsTotal : 0;
+      $('#cplBox').innerHTML = totalSpend
+        ? '<div style="display:flex;gap:22px;flex-wrap:wrap"><div><div class="meta">Spend</div><b style="font-size:22px">' + money(totalSpend) + '</b></div>' +
+          '<div><div class="meta">Waitlist signups</div><b style="font-size:22px">' + leadsTotal + '</b></div>' +
+          '<div><div class="meta">Cost per waitlist</div><b style="font-size:22px;color:var(--orange)">' + money(cpl) + '</b></div></div>'
+        : '<div class="meta">No connected ad account with spend in this window yet. Connect Meta or TikTok above and this fills in with real numbers.</div>';
+
+      var mix = d.leads_by_source || {}, keys = Object.keys(mix).sort(function(a,b){ return mix[b]-mix[a] });
+      var max = Math.max.apply(null, keys.map(function(k){ return mix[k] }).concat([1]));
+      $('#adsSources').innerHTML = keys.length
+        ? keys.map(function(k){ return '<div class="row"><span>' + esc(k) + '</span><div class="track"><div class="fill" style="width:' + Math.round(mix[k]/max*100) + '%"></div></div><span class="n">' + mix[k] + '</span></div>' }).join('')
+        : '<div class="meta">No leads landed in this window.</div>';
+    }catch(e){
+      cards.innerHTML = '<div class="card"><div class="meta">Could not pull ads: ' + esc(e.message) + '</div></div>';
+    }
+  }
+
+  $$('#rangeChips .chip').forEach(function(b){
+    b.onclick = function(){
+      $$('#rangeChips .chip').forEach(function(x){ x.classList.remove('on') });
+      b.classList.add('on');
+      state.days = Number(b.getAttribute('data-days')) || 7;
+      loadAds();
+    };
+  });
+
+  /* ---------- connections ---------- */
+  var LABEL = { hubspot:'HubSpot', meta:'Meta Ads', tiktok:'TikTok Ads', gmail:'Gmail', telnyx:'Telnyx' };
+
+  async function loadConns(){
+    try{
+      var d = await api(CONN, 'status');
+      (d.sources || []).forEach(function(s){
+        var card = $('.card[data-prov="' + s.provider + '"]');
+        if (!card) return;
+        var st = $('[data-state]', card);
+        var on = s.status === 'connected', bad = s.status === 'failed';
+        st.className = 'state' + (on ? ' ok' : bad ? ' bad' : '');
+        st.textContent = !s.saved ? 'Not connected' : (on ? 'Connected. ' : bad ? 'Failed. ' : 'Saved, not tested. ') + (s.detail || '') + (s.last_tested_at ? ' · checked ' + short(s.last_tested_at) : '');
+        Object.keys(s.fields || {}).forEach(function(k){
+          var input = $('[data-f="' + k + '"]', card);
+          if (input && !input.value) input.placeholder = s.fields[k] || input.placeholder;
+        });
+      });
+    }catch(e){}
+  }
+
+  $$('.conn .card[data-prov]').forEach(function(card){
+    var prov = card.getAttribute('data-prov');
+    $$('[data-act]', card).forEach(function(btn){
+      btn.onclick = async function(){
+        var act = btn.getAttribute('data-act');
+        var st = $('[data-state]', card);
+        if (act === 'save'){
+          var fields = {};
+          $$('[data-f]', card).forEach(function(i){
+            var v = i.value.trim();
+            if (!v || /^••••/.test(v)) return;
+            fields[i.getAttribute('data-f')] = v;
+          });
+          if (!Object.keys(fields).length){ st.className = 'state bad'; st.textContent = 'Fill at least one field first.'; return }
+          btn.disabled = true;
+          try{
+            var d = await api(CONN, 'save', { provider: prov, fields: fields });
+            if (!d.ok) throw new Error(d.error || 'Could not save');
+            st.className = 'state ok'; st.textContent = 'Saved on the server. Tap Test to confirm it works.';
+            $$('[data-f]', card).forEach(function(i){ i.value = '' });
+            await loadConns();
+          }catch(e){ st.className = 'state bad'; st.textContent = String(e.message) }
+          btn.disabled = false;
+        }
+        if (act === 'test'){
+          btn.disabled = true; st.className = 'state'; st.textContent = 'Testing with ' + LABEL[prov] + '…';
+          try{
+            var d = await api(CONN, 'test', { provider: prov });
+            st.className = 'state ' + (d.ok ? 'ok' : 'bad');
+            st.textContent = (d.ok ? 'Connected. ' : 'Failed. ') + (d.detail || '');
+            await loadConns();
+          }catch(e){ st.className = 'state bad'; st.textContent = String(e.message) }
+          btn.disabled = false;
+        }
+        if (act === 'remove'){
+          if (!confirm('Remove the saved ' + LABEL[prov] + ' credentials?')) return;
+          try{ await api(CONN, 'remove', { provider: prov }); st.className = 'state'; st.textContent = 'Removed.'; await loadConns(); }
+          catch(e){ st.className = 'state bad'; st.textContent = String(e.message) }
+        }
+      };
+    });
+  });
+
+  /* ---------- actions ---------- */
+  async function refreshAll(){ await loadLeads(); if (state.ads) await loadAds(); }
+
+  $('#dRefresh').onclick = function(){ closeDrawer(); refreshAll() };
+  $('#refreshBtn').onclick = refreshAll;
+  $('#dSync').onclick = async function(){ closeDrawer(); try{ var d = await api(API,'hubspotSync'); alert(d.ok ? ('Pushed to HubSpot. New: ' + (d.pushed ?? d.created ?? 0)) : (d.error || 'Could not push')); await loadLeads() }catch(e){ alert(e.message) } };
+  $('#dPull').onclick = async function(){ closeDrawer(); try{ var d = await api(API,'hubspotPull'); alert(d.ok ? ('Pulled from HubSpot. Imported: ' + (d.imported ?? d.pulled ?? 0)) : (d.error || 'Could not pull')); await loadLeads() }catch(e){ alert(e.message) } };
+
+  function exportCsv(){
+    var rows = [['Name','Phone','Email','Zip','Role','Source','Campaign','Status','HubSpot','Added']];
+    state.leads.forEach(function(l){
+      rows.push([l.name || ((l.first_name||'')+' '+(l.last_name||'')).trim(), l.phone||'', l.email||'', l.zip||'', l.role||'', l.source||'', l.campaign||'', l.status||'', l.hubspot_id||'', l.created_date||l.added||'']);
+    });
+    var csv = rows.map(function(r){ return r.map(function(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"' }).join(',') }).join('\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'onbase-waitlist-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+  }
+  $('#dExport').onclick = function(){ closeDrawer(); exportCsv() };
+  $('#exportBtn2').onclick = exportCsv;
+
+  $('#dPassword').onclick = async function(){
+    closeDrawer();
+    var next = prompt('New password (at least 8 characters)');
+    if (!next) return;
+    try{ var d = await api(API,'setPassword',{ password: next }); alert(d.ok ? 'Password changed.' : (d.error || 'Could not change it')) }
+    catch(e){ alert(e.message) }
+  };
+  $('#dLogout').onclick = logout;
+
+  /* ---------- boot ---------- */
+  async function boot(){
+    try{
+      var me = await api(API,'me');
+      if (me.ok && me.user) $('#whoBox').textContent = me.user.name + ' · ' + (me.user.role || 'owner');
+    }catch(e){}
+    try{ await loadLeads() }catch(e){}
+    loadConns();
+    loadAds();
+  }
+
+  (function(){
+    var m = location.hash.match(/[#&]t=([^&]+)/);
+    if (m) setToken(decodeURIComponent(m[1]));
+  })();
+
+  if (token()){ showApp(); boot() } else { showGate() }
+})();
+</script>
+
+<script>
+/* ONBASE: Google portal, notification bell and the task list Steve needs to clear. */
+(function(){
+  var TKEY = 'onbase_token';
+  var FN = {
+    conn: 'https://superagent-c4c9cb88.base44.app/functions/onbaseConnections',
+    geo:  'https://superagent-c4c9cb88.base44.app/functions/onbaseGeo',
+    goog: 'https://superagent-c4c9cb88.base44.app/functions/onbaseGoogle'
+  };
+  function tk(){ try { return localStorage.getItem(TKEY) || '' } catch(e) { return '' } }
+  function post(url, payload){
+    return fetch(url, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({ token: tk() }, payload || {})) })
+      .then(function(r){ return r.json() }).catch(function(){ return { ok:false } });
+  }
+
+  var css = document.createElement('style');
+  css.textContent = '.bell{position:relative;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);width:44px;height:44px;display:grid;place-items:center;font-size:16px;cursor:pointer}'
+    + '.bell b{position:absolute;top:-5px;right:-5px;background:#FF6A00;color:#120800;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}'
+    + '.taskrow{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}'
+    + '.taskrow:last-child{border-bottom:0}'
+    + '.taskrow .tk-t{font-weight:700;font-size:14.5px;margin:0 0 3px}'
+    + '.taskrow .tk-w{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0}'
+    + '.taskrow .tk-a{margin-left:auto;white-space:nowrap;background:#FF6A00;color:#120800;border:0;border-radius:10px;padding:10px 13px;font-weight:800;font-size:12.5px;cursor:pointer;min-height:40px}'
+    + '.taskrow.done .tk-a{background:transparent;color:var(--muted);border:1px solid var(--line)}'
+    + '.gcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);margin-bottom:14px}'
+    + '.gcard h3{margin:0 0 6px;font-size:15px}'
+    + '.gcard p{color:var(--muted);font-size:12.5px;margin:0 0 12px;line-height:1.5}'
+    + '.gbtn{background:#FF6A00;color:#120800;border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:14px;width:100%;cursor:pointer;min-height:46px}'
+    + '.gbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:8px}'
+    + '.gpoll{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:10px}'
+    + '.gpoll i{width:8px;height:8px;border-radius:50%;background:#6b7078;display:inline-block}'
+    + '.gpoll.on i{background:#FF6A00}';
+  document.head.appendChild(css);
+
+  var bar = document.querySelector('.bar');
+  var bell = document.createElement('button');
+  bell.className = 'bell'; bell.id = 'obBell'; bell.setAttribute('aria-label','What Steve needs to do');
+  bell.innerHTML = '<span>&#128276;</span><b id="obBellN" style="display:none">0</b>';
+  var menu = document.getElementById('menuBtn');
+  if (bar && menu) bar.insertBefore(bell, menu);
+
+  var panel = document.querySelector('.drawer .panel');
+  var tasksBtn = document.createElement('button');
+  tasksBtn.className = 'nav'; tasksBtn.setAttribute('data-go','tasks'); tasksBtn.textContent = 'Tasks for Steve';
+  if (panel) {
+    var connNav = panel.querySelector('[data-go="connections"]');
+    if (connNav && connNav.parentNode) connNav.parentNode.insertBefore(tasksBtn, connNav.nextSibling);
+    else panel.appendChild(tasksBtn);
+  }
+
+  var main = document.querySelector('main') || document.getElementById('app');
+  var sec = document.createElement('section');
+  sec.id = 'v-tasks'; sec.className = 'hide';
+  sec.innerHTML = '<h1>Tasks</h1><p class="sub">What Steve still needs to do before the ads and tracking run on their own.</p><div class="card" id="taskList"></div>';
+  if (main) main.appendChild(sec);
+
+  var connView = document.getElementById('v-connections');
+  if (connView) {
+    var g = document.createElement('div');
+    g.className = 'gcard';
+    g.innerHTML = '<h3>Google</h3><p>Sign in once so Tag Manager and Analytics can be created and read for ONBASE.</p>'
+      + '<button class="gbtn" id="gSign">Sign in with Google</button>'
+      + '<div class="gpoll" id="gPoll"><i></i><span id="gTxt">Not connected</span></div>'
+      + '<div id="gSetup" style="display:none;margin-top:12px"><p>One-time setup: paste the Google OAuth client ID and secret, then the button above signs in for good.</p>'
+      + '<input id="gCid" placeholder="client id" style="width:100%;margin:6px 0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)">'
+      + '<input id="gCsec" placeholder="client secret" style="width:100%;margin:6px 0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)">'
+      + '<button class="gbtn ghost" id="gSave">Save Google app</button></div>';
+    var h = connView.querySelector('h1');
+    if (h && h.nextSibling) connView.insertBefore(g, h.nextSibling); else connView.insertBefore(g, connView.firstChild);
+  }
+
+  var S = { hubspot:false, meta:false, tiktok:false, telnyx:false, gmail:false, gtm:'', ga4:'', gConnected:false, gEmail:'' };
+
+  function items(){
+    return [
+      { done:S.gConnected, title:'Sign in to Google', why:'Needed before Tag Manager and Analytics exist for ONBASE.', go:'connections' },
+      { done:!!S.gtm, title:'Add the GTM container and GA4 ID', why:'Paste both in Tracking and every tag starts reporting.', go:'tracking' },
+      { done:S.hubspot, title:'Connect HubSpot', why:'His portal is the system of record for the waitlist.', go:'connections' },
+      { done:S.meta, title:'Connect Meta Ads', why:'Live spend, cost per waitlist and ZIP breakdowns come from here.', go:'connections' },
+      { done:S.tiktok, title:'Connect TikTok Ads', why:'Only needed if he runs TikTok, and it is ready.', go:'connections' },
+      { done:S.gmail, title:'Connect his Gmail', why:'Lets the dashboard send and read mail in his name.', go:'connections' },
+      { done:S.telnyx, title:'Add Telnyx when sending starts', why:'Texts and calls route through Telnyx.', go:'connections' }
+    ];
+  }
+
+  function render(){
+    var list = document.getElementById('taskList'); if (!list) return;
+    var rows = items();
+    var pending = rows.filter(function(r){ return !r.done });
+    var n = document.getElementById('obBellN');
+    if (n) { n.textContent = pending.length; n.style.display = pending.length ? 'grid' : 'none'; }
+    list.innerHTML = rows.map(function(r){
+      return '<div class="taskrow ' + (r.done ? 'done' : '') + '"><div><p class="tk-t">' + r.title + '</p><p class="tk-w">' + r.why + '</p></div>'
+        + '<button class="tk-a" data-goto="' + r.go + '">' + (r.done ? 'Done' : 'Open') + '</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('[data-goto]'), function(b){
+      b.onclick = function(){ showTab(b.getAttribute('data-goto')) };
+    });
+  }
+
+  function showTab(v){
+    ['overview','ads','leads','connections','geo','tracking','tasks'].forEach(function(k){
+      var el = document.getElementById('v-' + k); if (el) el.classList.toggle('hide', k !== v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.drawer button.nav[data-go]'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-go') === v);
+    });
+    var d = document.getElementById('drawer'); if (d) d.classList.remove('open');
+    window.scrollTo({ top:0, behavior:'smooth' });
+    if (v === 'tasks') load();
+  }
+
+  function load(){
+    return Promise.all([
+      post(FN.conn, { action:'status' }),
+      post(FN.geo, { action:'get' }),
+      post(FN.goog, { action:'status' })
+    ]).then(function(r){
+      var c = r[0] || {}, g = r[1] || {}, gg = r[2] || {};
+      ((c.sources) || []).forEach(function(s){ if (s.provider in S) S[s.provider] = !!s.saved; });
+      var t = g.tracking || {}; S.gtm = t.gtm_id || ''; S.ga4 = t.ga4_id || '';
+      S.gConnected = !!gg.connected; S.gEmail = gg.email || '';
+      var poll = document.getElementById('gPoll'), txt = document.getElementById('gTxt');
+      if (poll && txt) {
+        poll.classList.toggle('on', S.gConnected);
+        txt.textContent = S.gConnected ? ('Connected as ' + (S.gEmail || 'Google account')) : 'Not connected';
+      }
+      var setup = document.getElementById('gSetup');
+      if (setup && !S.gConnected && gg.has_client === false) setup.style.display = 'block';
+      render();
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.id === 'gSign') {
+      post(FN.goog, { action:'start' }).then(function(d){
+        if (d && d.url) { window.open(d.url, '_blank'); setTimeout(load, 1500); }
+        else { var s = document.getElementById('gSetup'); if (s) s.style.display = 'block'; }
+      });
+    }
+    if (t && t.id === 'gSave') {
+      var cid = (document.getElementById('gCid') || {}).value || '';
+      var csec = (document.getElementById('gCsec') || {}).value || '';
+      post(FN.goog, { action:'saveApp', client_id:cid, client_secret:csec, redirect_uri: FN.goog + '?action=callback' }).then(load);
+    }
+    if (t && t.id === 'obBell') { showTab('tasks'); }
+  });
+
+  tasksBtn.onclick = function(){ showTab('tasks') };
+
+  document.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('.drawer button.nav[data-go]') : null;
+    if (b && b.getAttribute('data-go') !== 'tasks') {
+      var s = document.getElementById('v-tasks'); if (s) s.classList.add('hide');
+    }
+  }, true);
+
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var app = document.getElementById('app');
+    if (app && !app.classList.contains('hide')) { clearInterval(iv); load(); }
+    if (tries > 40) clearInterval(iv);
+  }, 500);
+})();
+</script>
+
+<script>
+/* ONBASE guided setup: every credential card gets the exact page to open and a one-tap paste. */
+(function(){
+  var LINKS = {
+    hubspot: {url:'https://app.hubspot.com/private-apps', label:'Open HubSpot private apps',
+      steps:['Open HubSpot private apps','Create an app, give it contacts scope','Open the Access token tab, copy it','Tap Paste here']},
+    meta: {url:'https://business.facebook.com/settings/system-users', label:'Open Meta system users',
+      steps:['Open Meta Business settings','Pick a system user, generate a token','Tick ads_read and ads_management','Copy the token, tap Paste here']},
+    tiktok: {url:'https://business-api.tiktok.com/portal', label:'Open TikTok developer portal',
+      steps:['Open the TikTok developer portal','Open your app, copy the access token','Copy the advertiser ID from Ads Manager','Tap Paste here for each']},
+    gmail: {url:'https://myaccount.google.com/apppasswords', label:'Open Google app passwords',
+      steps:['Open Google app passwords','Name it ONBASE, create it','Copy the 16 character password','Tap Paste here']},
+    telnyx: {url:'https://portal.telnyx.com/#/app/api-keys', label:'Open Telnyx API keys',
+      steps:['Open Telnyx API keys','Create a key named ONBASE','Copy it, tap Paste here']}
+  };
+
+  function card(prov){ return document.querySelector('#v-connections .card[data-prov="' + prov + '"]') }
+
+  function pasteInto(input, btn){
+    function done(txt){
+      if(!txt){ btn.textContent = 'Nothing on the clipboard'; return }
+      input.value = String(txt).trim();
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+      btn.textContent = 'Pasted';
+      setTimeout(function(){ btn.textContent = 'Paste here' }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(done).catch(function(){
+        btn.textContent = 'Tap the field and paste';
+        input.focus();
+      });
+    } else {
+      btn.textContent = 'Tap the field and paste';
+      input.focus();
+    }
+  }
+
+  function build(prov){
+    var c = card(prov); if(!c || c.getAttribute('data-help') === '1') return;
+    var L = LINKS[prov]; if(!L) return;
+    c.setAttribute('data-help','1');
+    var box = document.createElement('div');
+    box.className = 'help';
+    var html = '<div class="help-steps"><b>Three taps and it is done</b><ol>';
+    L.steps.forEach(function(s){ html += '<li>' + s + '</li>' });
+    html += '</ol></div><div class="help-btns">'
+      + '<a class="help-btn ghost" href="' + L.url + '" target="_blank" rel="noopener">' + L.label + '</a>'
+      + '<button class="help-btn" data-paste="' + prov + '" type="button">Paste here</button></div>';
+    box.innerHTML = html;
+    var anchor = c.querySelector('button');
+    if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+    else c.appendChild(box);
+  }
+
+  function buildAll(){ Object.keys(LINKS).forEach(build); }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-paste]') : null;
+    if(!b) return;
+    var prov = b.getAttribute('data-paste');
+    var c = card(prov); if(!c) return;
+    var input = c.querySelector('input');
+    if(input) pasteInto(input, b);
+  });
+
+  /* IDs: show exactly where each one lives, no guessing */
+  function idHelp(){
+    var t = document.getElementById('v-tracking'); if(!t || t.getAttribute('data-help') === '1') return;
+    t.setAttribute('data-help','1');
+    var box = document.createElement('div');
+    box.className = 'card';
+    box.innerHTML = '<h3>Where these two live</h3>'
+      + '<p class="h">Tag Manager: the ID sits top right in the container, looks like GTM-ABC1234. Analytics: Admin, then Data streams, then your web stream, the ID looks like G-ABC1234XYZ.</p>'
+      + '<div class="help-btns">'
+      + '<a class="help-btn ghost" href="https://tagmanager.google.com/" target="_blank" rel="noopener">Open Tag Manager</a>'
+      + '<a class="help-btn ghost" href="https://analytics.google.com/" target="_blank" rel="noopener">Open Analytics</a>'
+      + '</div>'
+      + '<p class="h" style="margin-top:10px">If Steve signs in with Google at the top of Connections, we create both of these for him and these fields fill themselves.</p>';
+    var h = t.querySelector('h1');
+    if(h && h.nextSibling) t.insertBefore(box, h.nextSibling); else t.appendChild(box);
+  }
+
+  var css = document.createElement('style');
+  css.textContent = '.help{margin:12px 0 4px;border-top:1px solid var(--line);padding-top:12px}'
+    + '.help-steps{font-size:12.5px;color:var(--muted);line-height:1.6}'
+    + '.help-steps b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}'
+    + '.help-steps ol{margin:0;padding-left:18px}'
+    + '.help-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'
+    + '.help-btn{flex:1 1 46%;min-height:44px;border-radius:12px;border:0;background:var(--orange,#FF6A00);color:#120800;font-weight:800;font-size:13px;display:grid;place-items:center;text-decoration:none;padding:0 12px;cursor:pointer}'
+    + '.help-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}';
+  document.head.appendChild(css);
+
+  var tries = 0, iv = setInterval(function(){
+    tries++;
+    var app = document.getElementById('app');
+    if(app && !app.classList.contains('hide')){ clearInterval(iv); buildAll(); idHelp(); }
+    if(tries > 40) clearInterval(iv);
+  }, 500);
+
+  /* rebuild when the connections tab is opened, in case it was rendered later */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.drawer button.nav[data-go]') : null;
+    if(b && b.getAttribute('data-go') === 'connections') setTimeout(buildAll, 300);
+  }, true);
+})();
+</script>
+<script>
+/* obPersonalise: the dashboard speaks to whoever is signed in, not to a fixed name */
+(function(){
+  function emailOf(){
+    try{
+      var t=localStorage.getItem('onbase_token')||'';
+      if(!t||t.indexOf('.')<0) return '';
+      var raw=t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/');
+      while(raw.length%4) raw+='=';
+      var payload=atob(raw);
+      var cut=payload.lastIndexOf('.');
+      return cut>0?payload.slice(0,cut):'';
+    }catch(e){ return ''; }
+  }
+  function first(){
+    var e=emailOf();
+    if(!e) return '';
+    var n=e.split('@')[0].replace(/[._-]+/g,' ').trim();
+    return n.charAt(0).toUpperCase()+n.slice(1).split(' ')[0];
+  }
+  function apply(){
+    var name=first();
+    if(!name) return;
+    window.OB_WHO=name;
+    var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1};
+    var w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n=w.nextNode())){
+      if(!n.parentNode||skip[n.parentNode.nodeName]) continue;
+      if(n.nodeValue && n.nodeValue.indexOf('Steve')>-1){
+        n.nodeValue=n.nodeValue.replace(/\bSteve\b/g, name);
+      }
+    }
+    var t=document.querySelector('header .who');
+    if(t && !t.textContent.trim()) t.textContent=name;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply);
+  else apply();
+  setTimeout(apply,1200);
+})();
 </script>
 </body>
 </html>

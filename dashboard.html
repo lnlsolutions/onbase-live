@@ -1121,5 +1121,46 @@
   }, true);
 })();
 </script>
+<script>
+/* obPersonalise: the dashboard speaks to whoever is signed in, not to a fixed name */
+(function(){
+  function emailOf(){
+    try{
+      var t=localStorage.getItem('onbase_token')||'';
+      if(!t||t.indexOf('.')<0) return '';
+      var raw=t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/');
+      while(raw.length%4) raw+='=';
+      var payload=atob(raw);
+      var cut=payload.lastIndexOf('.');
+      return cut>0?payload.slice(0,cut):'';
+    }catch(e){ return ''; }
+  }
+  function first(){
+    var e=emailOf();
+    if(!e) return '';
+    var n=e.split('@')[0].replace(/[._-]+/g,' ').trim();
+    return n.charAt(0).toUpperCase()+n.slice(1).split(' ')[0];
+  }
+  function apply(){
+    var name=first();
+    if(!name) return;
+    window.OB_WHO=name;
+    var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1};
+    var w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n=w.nextNode())){
+      if(!n.parentNode||skip[n.parentNode.nodeName]) continue;
+      if(n.nodeValue && n.nodeValue.indexOf('Steve')>-1){
+        n.nodeValue=n.nodeValue.replace(/\bSteve\b/g, name);
+      }
+    }
+    var t=document.querySelector('header .who');
+    if(t && !t.textContent.trim()) t.textContent=name;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply);
+  else apply();
+  setTimeout(apply,1200);
+})();
+</script>
 </body>
 </html>
