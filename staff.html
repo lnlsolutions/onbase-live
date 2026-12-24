@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONBASE | Team</title>
+<style>
+:root{--ink:#12161C;--ink2:#2A323C;--muted:#6B7684;--line:#E4E7EC;--orange:#F26B21;--grey:#8A94A2;--bg:#F7F8FA;--ok:#137A4B;--bad:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+header .mark{width:30px;height:30px;border-radius:8px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+header b{font-size:14px;letter-spacing:.02em}
+header span{display:block;font-size:11px;color:#A9B3C0}
+header .who{margin-left:auto;font-size:12px;color:#A9B3C0;text-align:right}
+main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:20px;margin:6px 0 4px;letter-spacing:-.01em}
+p.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#F1F3F6;color:var(--muted);margin-left:auto}
+.chip.ok{background:#E7F6EE;color:var(--ok)}
+.chip.bad{background:#FDECEA;color:var(--bad)}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,107,33,.14)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:10px;padding:11px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:44px}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.gate{position:fixed;inset:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.gate .box{background:#fff;color:var(--ink);border-radius:16px;padding:22px;width:100%;max-width:360px}
+.gate h2{margin:0 0 6px;font-size:17px}
+.gate p{font-size:13px;color:var(--muted);margin:0 0 12px}
+ul.todo{list-style:none;padding:0;margin:0}
+ul.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+ul.todo li:last-child{border-bottom:0}
+ul.todo .dot{width:9px;height:9px;border-radius:99px;background:var(--orange);margin-top:7px;flex:0 0 auto}
+ul.todo .done .dot{background:var(--ok)}
+a{color:var(--orange)}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">O</div>
+  <div><b>ONBASE ATHLETE</b><span>team dashboard</span></div>
+  <div class="who" id="who">&nbsp;</div>
+</header>
+
+<div class="gate" id="gate"><div class="box">
+  <h2>ONBASE team sign in</h2>
+  <p>Use your link from Kelsey, or type the team code.</p>
+  <label for="code">Team code</label>
+  <input id="code" placeholder="Enter code" autocomplete="off">
+  <div class="row"><button class="primary" style="width:100%" onclick="unlock()">Open dashboard</button></div>
+  <div class="note" id="gateErr"></div>
+</div></div>
+
+<main>
+  <h1>Connect your accounts</h1>
+  <p class="lead">Paste each account once and press Save. Nothing else on this page needs setting up. If a card says connected, you are done with it.</p>
+
+  <div id="cards"></div>
+
+  <div class="card">
+    <h2>What still needs doing</h2>
+    <p class="hint">This list updates itself as cards get connected.</p>
+    <ul class="todo" id="todo"></ul>
+  </div>
+</main>
+
+<script>
+var API='https://superagent-c4c9cb88.base44.app/functions/onbaseConnections';
+var CODE='onbase2026';
+var KEY='ob_token';
+var PROVIDERS=[
+  {p:'hubspot',title:'HubSpot',hint:'Paste your HubSpot private app token. Steve uses HubSpot for contacts and deals.',
+   fields:[{k:'token',label:'Private app token',secret:true,ph:'pat-na1-...'}]},
+  {p:'gmail',title:'Google / Gmail',hint:'Your Gmail address and a 16 character Google app password. Steve uses Gmail for mail and Drive files.',
+   fields:[{k:'email',label:'Gmail address',ph:'name@onbaseathlete.com'},{k:'app_password',label:'Google app password',secret:true,ph:'16 characters'}]},
+  {p:'meta',title:'Meta Ads',hint:'Optional. Only if you run the ads.',
+   fields:[{k:'access_token',label:'Access token',secret:true,ph:'EAAG...'},{k:'ad_account_id',label:'Ad account ID',ph:'act_1234567890'}]},
+  {p:'tiktok',title:'TikTok Ads',hint:'Optional. Only if you run the ads.',
+   fields:[{k:'access_token',label:'Access token',secret:true},{k:'advertiser_id',label:'Advertiser ID'}]}
+];
+
+function tok(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+function setTok(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+function post(body){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}); }
+
+(function boot(){
+  try{
+    var q=new URLSearchParams(location.search).get('k');
+    if(q){ setTok(q); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+  }catch(e){}
+  if(tok()){ open_(); }
+})();
+
+function unlock(){
+  var v=(document.getElementById('code').value||'').trim().toLowerCase();
+  if(v===CODE){ open_(); }
+  else { document.getElementById('gateErr').textContent='That code is not right.'; }
+}
+function open_(){
+  var g=document.getElementById('gate'); if(g) g.remove();
+  document.documentElement.setAttribute('data-open','1');
+  paint();
+}
+
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+
+var STATE={};
+function paint(){
+  var rows=Object.keys(STATE).length?STATE:{};
+  document.getElementById('cards').innerHTML=PROVIDERS.map(function(def){
+    var row=(STATE[def.p]&&STATE[def.p][0])||STATE[def.p]||{};
+    var st=(row&&row.status)||'untested';
+    var cls=st==='connected'?'ok':(st==='error'?'bad':'');
+    var label=st==='connected'?'connected':(st==='error'?'check it':'not connected');
+    var f=(row&&row.fields)||{};
+    return '<div class="card"><h2>'+def.title+'<span class="chip '+cls+'">'+label+'</span></h2>'+
+      '<p class="hint">'+def.hint+'</p>'+
+      def.fields.map(function(fd){
+        var val=f[fd.k]||'';
+        var masked=fd.secret&&/•/.test(val);
+        return '<label>'+fd.label+'</label><input data-p="'+def.p+'" data-k="'+fd.k+'" '+(fd.secret?'type="password"':'')+
+          ' value="'+esc(val)+'" placeholder="'+esc(fd.ph||'')+'"'+(masked?' data-keep="1"':'')+'>';
+      }).join('')+
+      '<div class="row"><button class="primary" onclick="save(\''+def.p+'\')">Save</button>'+
+      '<button onclick="test(\''+def.p+'\')">Test</button></div>'+
+      (row&&row.detail?'<div class="note">'+esc(row.detail)+'</div>':'')+
+      '</div>';
+  }).join('');
+  renderTodo();
+}
+
+function gather(p){
+  var out={};
+  document.querySelectorAll('input[data-p="'+p+'"]').forEach(function(i){
+    if(i.getAttribute('data-keep')) return;
+    var v=(i.value||'').trim(); if(v) out[i.getAttribute('data-k')]=v;
+  });
+  return out;
+}
+function save(p){
+  var fields=gather(p);
+  if(!Object.keys(fields).length){ alert('Fill the fields first, then press Save.'); return; }
+  post({action:'save',token:tok(),provider:p,fields:fields}).then(function(d){
+    if(!d.ok){ alert(d.error||'Could not save.'); return; }
+    alert('Saved. Now press Test to check it.');
+    load();
+  }).catch(function(){ alert('Could not reach the server.'); });
+}
+function test(p){
+  post({action:'test',token:tok(),provider:p}).then(function(d){
+    alert(d.ok?(d.detail||'It works.'):('Not working yet: '+(d.detail||d.error||'no reason given')));
+    load();
+  }).catch(function(){ alert('Could not reach the server.'); });
+}
+function load(){
+  if(!tok()) return;
+  post({action:'status',token:tok()}).then(function(d){
+    if(!d.ok){ return; }
+    STATE={};
+    (d.sources||[]).forEach(function(s){ STATE[s.provider]=s; });
+    paint();
+  }).catch(function(){});
+}
+function renderTodo(){
+  var items=PROVIDERS.map(function(def){
+    var row=STATE[def.p]||{};
+    var ok=row.status==='connected';
+    return {t:def.title, ok:ok, optional:(def.p==='meta'||def.p==='tiktok')};
+  }).filter(function(x){ return !x.ok; });
+  var ul=document.getElementById('todo');
+  if(!items.length){ ul.innerHTML='<li class="done"><span class="dot"></span><span>Everything is connected. Nothing left for you here.</span></li>'; return; }
+  ul.innerHTML=items.map(function(x){
+    return '<li><span class="dot"></span><span><b>'+x.t+'</b>'+(x.optional?' (optional)':'')+': paste the details above and press Save, then Test.</span></li>';
+  }).join('');
+}
+</script>
+</body>
+</html>
