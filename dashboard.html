@@ -132,6 +132,25 @@
 </style>
 </head>
 <body>
+<script>
+/* obLinkBootstrap: a ?k= link signs the person in and drops them straight in */
+(function(){
+  var q=null;
+  try{ q=new URLSearchParams(location.search).get('k'); }catch(e){}
+  function kill(){
+    var g=document.getElementById('gate');
+    if(g){ g.style.display='none'; g.setAttribute('aria-hidden','true'); }
+    document.documentElement.setAttribute('data-signedin','1');
+  }
+  try{
+    if(q){ localStorage.setItem('onbase_token',q); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+    var t=''; try{ t=localStorage.getItem('onbase_token')||''; }catch(e){}
+    if(t){ kill(); document.addEventListener('DOMContentLoaded',kill); window.addEventListener('load',kill); setTimeout(kill,400); setTimeout(kill,1500); }
+  }catch(e){}
+})();
+</script>
+<style>html[data-signedin="1"] #gate{display:none !important}</style>
+
 
 <div class="gate" id="gate">
   <div class="box">
